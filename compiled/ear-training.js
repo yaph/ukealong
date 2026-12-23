@@ -5,12 +5,12 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __commonJS = (cb, mod2) => function __require() {
-    return mod2 || (0, cb[__getOwnPropNames(cb)[0]])((mod2 = { exports: {} }).exports, mod2), mod2.exports;
+  var __commonJS = (cb, mod3) => function __require() {
+    return mod3 || (0, cb[__getOwnPropNames(cb)[0]])((mod3 = { exports: {} }).exports, mod3), mod3.exports;
   };
-  var __export = (target, all4) => {
-    for (var name2 in all4)
-      __defProp(target, name2, { get: all4[name2], enumerable: true });
+  var __export = (target, all) => {
+    for (var name2 in all)
+      __defProp(target, name2, { get: all[name2], enumerable: true });
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -20,47 +20,38 @@
     }
     return to;
   };
-  var __toESM = (mod2, isNodeMode, target) => (target = mod2 != null ? __create(__getProtoOf(mod2)) : {}, __copyProps(
+  var __toESM = (mod3, isNodeMode, target) => (target = mod3 != null ? __create(__getProtoOf(mod3)) : {}, __copyProps(
     // If the importer is in node compatibility mode or this is not an ESM
     // file that has been converted to a CommonJS file using a Babel-
     // compatible transform (i.e. "__esModule" has not been set), then set
     // "default" to the CommonJS "module.exports" for node compatibility.
-    isNodeMode || !mod2 || !mod2.__esModule ? __defProp(target, "default", { value: mod2, enumerable: true }) : target,
-    mod2
+    isNodeMode || !mod3 || !mod3.__esModule ? __defProp(target, "default", { value: mod3, enumerable: true }) : target,
+    mod3
   ));
-
-  // node_modules/@babel/runtime/helpers/arrayWithHoles.js
-  var require_arrayWithHoles = __commonJS({
-    "node_modules/@babel/runtime/helpers/arrayWithHoles.js"(exports, module) {
-      function _arrayWithHoles(r) {
-        if (Array.isArray(r)) return r;
-      }
-      module.exports = _arrayWithHoles, module.exports.__esModule = true, module.exports["default"] = module.exports;
-    }
-  });
 
   // node_modules/@babel/runtime/helpers/iterableToArrayLimit.js
   var require_iterableToArrayLimit = __commonJS({
     "node_modules/@babel/runtime/helpers/iterableToArrayLimit.js"(exports, module) {
-      function _iterableToArrayLimit(r, l) {
-        var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+      function _iterableToArrayLimit(r2, l) {
+        var t = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+        if (Array.isArray(r2) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r2;
         if (null != t) {
-          var e, n, i, u, a = [], f = true, o = false;
+          var e2, n2, i, a, o = [], u = true, f = false;
           try {
-            if (i = (t = t.call(r)).next, 0 === l) {
+            if (i = (t = t.call(r2)).next, 0 === l) {
               if (Object(t) !== t) return;
-              f = false;
-            } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = true) ;
-          } catch (r2) {
-            o = true, n = r2;
+              u = false;
+            } else for (; !(u = (e2 = i.call(t)).done) && (o.push(e2.value), o.length !== l); u = true) ;
+          } catch (r3) {
+            f = true, n2 = r3;
           } finally {
             try {
-              if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+              if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
             } finally {
-              if (o) throw n;
+              if (f) throw n2;
             }
           }
-          return a;
+          return o;
         }
       }
       module.exports = _iterableToArrayLimit, module.exports.__esModule = true, module.exports["default"] = module.exports;
@@ -70,10 +61,10 @@
   // node_modules/@babel/runtime/helpers/arrayLikeToArray.js
   var require_arrayLikeToArray = __commonJS({
     "node_modules/@babel/runtime/helpers/arrayLikeToArray.js"(exports, module) {
-      function _arrayLikeToArray(r, a) {
-        (null == a || a > r.length) && (a = r.length);
-        for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-        return n;
+      function _arrayLikeToArray(r2, a) {
+        (null == a || a > r2.length) && (a = r2.length);
+        for (var e2 = 0, n2 = Array(a); e2 < a; e2++) n2[e2] = r2[e2];
+        return n2;
       }
       module.exports = _arrayLikeToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -83,11 +74,11 @@
   var require_unsupportedIterableToArray = __commonJS({
     "node_modules/@babel/runtime/helpers/unsupportedIterableToArray.js"(exports, module) {
       var arrayLikeToArray = require_arrayLikeToArray();
-      function _unsupportedIterableToArray(r, a) {
-        if (r) {
-          if ("string" == typeof r) return arrayLikeToArray(r, a);
-          var t = {}.toString.call(r).slice(8, -1);
-          return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? arrayLikeToArray(r, a) : void 0;
+      function _unsupportedIterableToArray(r2, a) {
+        if (r2) {
+          if ("string" == typeof r2) return arrayLikeToArray(r2, a);
+          var t = {}.toString.call(r2).slice(8, -1);
+          return "Object" === t && r2.constructor && (t = r2.constructor.name), "Map" === t || "Set" === t ? Array.from(r2) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? arrayLikeToArray(r2, a) : void 0;
         }
       }
       module.exports = _unsupportedIterableToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
@@ -107,12 +98,11 @@
   // node_modules/@babel/runtime/helpers/slicedToArray.js
   var require_slicedToArray = __commonJS({
     "node_modules/@babel/runtime/helpers/slicedToArray.js"(exports, module) {
-      var arrayWithHoles = require_arrayWithHoles();
       var iterableToArrayLimit = require_iterableToArrayLimit();
       var unsupportedIterableToArray = require_unsupportedIterableToArray();
       var nonIterableRest = require_nonIterableRest();
-      function _slicedToArray(r, e) {
-        return arrayWithHoles(r) || iterableToArrayLimit(r, e) || unsupportedIterableToArray(r, e) || nonIterableRest();
+      function _slicedToArray(r2, e2) {
+        return iterableToArrayLimit(r2, e2) || unsupportedIterableToArray(r2, e2) || nonIterableRest();
       }
       module.exports = _slicedToArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -121,8 +111,8 @@
   // node_modules/@babel/runtime/helpers/classCallCheck.js
   var require_classCallCheck = __commonJS({
     "node_modules/@babel/runtime/helpers/classCallCheck.js"(exports, module) {
-      function _classCallCheck(a, n) {
-        if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+      function _classCallCheck(a, o) {
+        if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
       }
       module.exports = _classCallCheck, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -147,15 +137,10 @@
   var require_toPrimitive = __commonJS({
     "node_modules/@babel/runtime/helpers/toPrimitive.js"(exports, module) {
       var _typeof = require_typeof()["default"];
-      function toPrimitive(t, e) {
-        if ("object" != _typeof(t) || !t) return t;
-        var r;
-        if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-          var i = r.call(t, e || "default");
-          if ("object" != _typeof(i)) return i;
-          throw new TypeError("@@toPrimitive must return a primitive value.");
-        }
-        return ("string" === e ? String : Number)(t);
+      function toPrimitive(t, e2) {
+        if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+        for (var i, o, r2 = toPrimitive.call, n2 = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n2 ? 1 : 2; f--; ) if ((n2 || "function" == typeof (i = "string" === e2 == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n2 ? r2.call(i, t, e2 || "default") : r2.call(i, t)) && "function" != typeof o || !o)) return o;
+        throw new TypeError(n2 ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
       }
       module.exports = toPrimitive, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -178,16 +163,16 @@
   var require_createClass = __commonJS({
     "node_modules/@babel/runtime/helpers/createClass.js"(exports, module) {
       var toPropertyKey = require_toPropertyKey();
-      function _defineProperties(e, r) {
-        for (var t = 0; t < r.length; t++) {
-          var o = r[t];
-          o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, toPropertyKey(o.key), o);
+      function _defineProperties(e2, r2) {
+        for (var t = 0; t < r2.length; t++) {
+          var o = r2[t];
+          o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e2, toPropertyKey(o.key), o);
         }
       }
-      function _createClass(e, r, t) {
-        return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", {
+      function _createClass(e2, r2, t) {
+        return r2 && _defineProperties(e2.prototype, r2), t && _defineProperties(e2, t), Object.defineProperty(e2, "prototype", {
           writable: false
-        }), e;
+        }), e2;
       }
       module.exports = _createClass, module.exports.__esModule = true, module.exports["default"] = module.exports;
     }
@@ -250,12 +235,12 @@
         var isSetValueCurveAutomationEvent = function isSetValueCurveAutomationEvent2(automationEvent) {
           return automationEvent.type === "setValueCurve";
         };
-        var _getValueOfAutomationEventAtIndexAtTime = function getValueOfAutomationEventAtIndexAtTime(automationEvents, index4, time, defaultValue) {
-          var automationEvent = automationEvents[index4];
-          return automationEvent === void 0 ? defaultValue : isAnyRampToValueAutomationEvent(automationEvent) || isSetValueAutomationEvent(automationEvent) ? automationEvent.value : isSetValueCurveAutomationEvent(automationEvent) ? automationEvent.values[automationEvent.values.length - 1] : getTargetValueAtTime(time, _getValueOfAutomationEventAtIndexAtTime(automationEvents, index4 - 1, automationEvent.startTime, defaultValue), automationEvent);
+        var _getValueOfAutomationEventAtIndexAtTime = function getValueOfAutomationEventAtIndexAtTime(automationEvents, index, time, defaultValue) {
+          var automationEvent = automationEvents[index];
+          return automationEvent === void 0 ? defaultValue : isAnyRampToValueAutomationEvent(automationEvent) || isSetValueAutomationEvent(automationEvent) ? automationEvent.value : isSetValueCurveAutomationEvent(automationEvent) ? automationEvent.values[automationEvent.values.length - 1] : getTargetValueAtTime(time, _getValueOfAutomationEventAtIndexAtTime(automationEvents, index - 1, automationEvent.startTime, defaultValue), automationEvent);
         };
-        var getEndTimeAndValueOfPreviousAutomationEvent = function getEndTimeAndValueOfPreviousAutomationEvent2(automationEvents, index4, currentAutomationEvent, nextAutomationEvent, defaultValue) {
-          return currentAutomationEvent === void 0 ? [nextAutomationEvent.insertTime, defaultValue] : isAnyRampToValueAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.endTime, currentAutomationEvent.value] : isSetValueAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.startTime, currentAutomationEvent.value] : isSetValueCurveAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.startTime + currentAutomationEvent.duration, currentAutomationEvent.values[currentAutomationEvent.values.length - 1]] : [currentAutomationEvent.startTime, _getValueOfAutomationEventAtIndexAtTime(automationEvents, index4 - 1, currentAutomationEvent.startTime, defaultValue)];
+        var getEndTimeAndValueOfPreviousAutomationEvent = function getEndTimeAndValueOfPreviousAutomationEvent2(automationEvents, index, currentAutomationEvent, nextAutomationEvent, defaultValue) {
+          return currentAutomationEvent === void 0 ? [nextAutomationEvent.insertTime, defaultValue] : isAnyRampToValueAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.endTime, currentAutomationEvent.value] : isSetValueAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.startTime, currentAutomationEvent.value] : isSetValueCurveAutomationEvent(currentAutomationEvent) ? [currentAutomationEvent.startTime + currentAutomationEvent.duration, currentAutomationEvent.values[currentAutomationEvent.values.length - 1]] : [currentAutomationEvent.startTime, _getValueOfAutomationEventAtIndexAtTime(automationEvents, index - 1, currentAutomationEvent.startTime, defaultValue)];
         };
         var isCancelAndHoldAutomationEvent = function isCancelAndHoldAutomationEvent2(automationEvent) {
           return automationEvent.type === "cancelAndHold";
@@ -327,18 +312,18 @@
             }
           }, {
             key: "add",
-            value: function add5(automationEvent) {
+            value: function add(automationEvent) {
               var eventTime = getEventTime(automationEvent);
               if (isCancelAndHoldAutomationEvent(automationEvent) || isCancelScheduledValuesAutomationEvent(automationEvent)) {
-                var index4 = this._automationEvents.findIndex(function(currentAutomationEvent) {
+                var index = this._automationEvents.findIndex(function(currentAutomationEvent) {
                   if (isCancelScheduledValuesAutomationEvent(automationEvent) && isSetValueCurveAutomationEvent(currentAutomationEvent)) {
                     return currentAutomationEvent.startTime + currentAutomationEvent.duration >= eventTime;
                   }
                   return getEventTime(currentAutomationEvent) >= eventTime;
                 });
-                var removedAutomationEvent = this._automationEvents[index4];
-                if (index4 !== -1) {
-                  this._automationEvents = this._automationEvents.slice(0, index4);
+                var removedAutomationEvent = this._automationEvents[index];
+                if (index !== -1) {
+                  this._automationEvents = this._automationEvents.slice(0, index);
                 }
                 if (isCancelAndHoldAutomationEvent(automationEvent)) {
                   var lastAutomationEvent = this._automationEvents[this._automationEvents.length - 1];
@@ -383,14 +368,14 @@
           }, {
             key: "flush",
             value: function flush(time) {
-              var index4 = this._automationEvents.findIndex(function(currentAutomationEvent) {
+              var index = this._automationEvents.findIndex(function(currentAutomationEvent) {
                 return getEventTime(currentAutomationEvent) > time;
               });
-              if (index4 > 1) {
-                var remainingAutomationEvents = this._automationEvents.slice(index4 - 1);
+              if (index > 1) {
+                var remainingAutomationEvents = this._automationEvents.slice(index - 1);
                 var firstRemainingAutomationEvent = remainingAutomationEvents[0];
                 if (isSetTargetAutomationEvent(firstRemainingAutomationEvent)) {
-                  remainingAutomationEvents.unshift(createSetValueAutomationEvent2(_getValueOfAutomationEventAtIndexAtTime(this._automationEvents, index4 - 2, firstRemainingAutomationEvent.startTime, this._defaultValue), firstRemainingAutomationEvent.startTime));
+                  remainingAutomationEvents.unshift(createSetValueAutomationEvent2(_getValueOfAutomationEventAtIndexAtTime(this._automationEvents, index - 2, firstRemainingAutomationEvent.startTime, this._defaultValue), firstRemainingAutomationEvent.startTime));
                 }
                 this._automationEvents = remainingAutomationEvents;
               }
@@ -578,7 +563,7 @@
     }
   };
   var createAddAudioWorkletModule = (cacheTestResult2, createNotSupportedError2, evaluateSource, exposeCurrentFrameAndCurrentTime2, fetchSource, getNativeContext2, getOrCreateBackupOfflineAudioContext2, isNativeOfflineAudioContext2, nativeAudioWorkletNodeConstructor2, ongoingRequests, resolvedRequests, testAudioWorkletProcessorPostMessageSupport, window3) => {
-    let index4 = 0;
+    let index = 0;
     return (context2, moduleURL, options = { credentials: "omit" }) => {
       const resolvedRequestsOfContext = resolvedRequests.get(context2);
       if (resolvedRequestsOfContext !== void 0 && resolvedRequestsOfContext.has(moduleURL)) {
@@ -625,8 +610,8 @@
         fetchSource(moduleURL),
         Promise.resolve(cacheTestResult2(testAudioWorkletProcessorPostMessageSupport, testAudioWorkletProcessorPostMessageSupport))
       ]).then(([[source, absoluteUrl], isSupportingPostMessage]) => {
-        const currentIndex = index4 + 1;
-        index4 = currentIndex;
+        const currentIndex = index + 1;
+        index = currentIndex;
         const [importStatements, sourceWithoutImportStatements] = splitImportStatements(source, absoluteUrl);
         const patchedAudioWorkletProcessor = isSupportingPostMessage ? "AudioWorkletProcessor" : "class extends AudioWorkletProcessor {__b=new WeakSet();constructor(){super();(p=>p.postMessage=(q=>(m,t)=>q.call(p,m,t?t.filter(u=>!this.__b.has(u)):t))(p.postMessage))(this.port)}}";
         const memberDefinition = isSupportingPostMessage ? "" : "__c = (a) => a.forEach(e=>this.__b.add(e.buffer));";
@@ -893,17 +878,17 @@
       set smoothingTimeConstant(value) {
         this._nativeAnalyserNode.smoothingTimeConstant = value;
       }
-      getByteFrequencyData(array) {
-        this._nativeAnalyserNode.getByteFrequencyData(array);
+      getByteFrequencyData(array2) {
+        this._nativeAnalyserNode.getByteFrequencyData(array2);
       }
-      getByteTimeDomainData(array) {
-        this._nativeAnalyserNode.getByteTimeDomainData(array);
+      getByteTimeDomainData(array2) {
+        this._nativeAnalyserNode.getByteTimeDomainData(array2);
       }
-      getFloatFrequencyData(array) {
-        this._nativeAnalyserNode.getFloatFrequencyData(array);
+      getFloatFrequencyData(array2) {
+        this._nativeAnalyserNode.getFloatFrequencyData(array2);
       }
-      getFloatTimeDomainData(array) {
-        this._nativeAnalyserNode.getFloatTimeDomainData(array);
+      getFloatTimeDomainData(array2) {
+        this._nativeAnalyserNode.getFloatTimeDomainData(array2);
       }
     };
   };
@@ -1461,7 +1446,7 @@
               getFirstSample2(inputBuffer, buffer, 4),
               getFirstSample2(inputBuffer, buffer, 5)
             ];
-            if (orientation.some((value, index4) => value !== lastOrientation[index4])) {
+            if (orientation.some((value, index) => value !== lastOrientation[index])) {
               nativeListener.setOrientation(...orientation);
               lastOrientation = orientation;
             }
@@ -1470,22 +1455,22 @@
               getFirstSample2(inputBuffer, buffer, 7),
               getFirstSample2(inputBuffer, buffer, 8)
             ];
-            if (positon.some((value, index4) => value !== lastPosition[index4])) {
+            if (positon.some((value, index) => value !== lastPosition[index])) {
               nativeListener.setPosition(...positon);
               lastPosition = positon;
             }
           };
           channelMergerNode.connect(scriptProcessorNode);
         };
-        const createSetOrientation = (index4) => (value) => {
-          if (value !== lastOrientation[index4]) {
-            lastOrientation[index4] = value;
+        const createSetOrientation = (index) => (value) => {
+          if (value !== lastOrientation[index]) {
+            lastOrientation[index] = value;
             nativeListener.setOrientation(...lastOrientation);
           }
         };
-        const createSetPosition = (index4) => (value) => {
-          if (value !== lastPosition[index4]) {
-            lastPosition[index4] = value;
+        const createSetPosition = (index) => (value) => {
+          if (value !== lastPosition[index]) {
+            lastPosition[index] = value;
             nativeListener.setPosition(...lastPosition);
           }
         };
@@ -1504,7 +1489,7 @@
             }
           });
           const audioParam = createAudioParam2({ context: context2 }, isOffline, constantSourceNode.offset, MOST_POSITIVE_SINGLE_FLOAT, MOST_NEGATIVE_SINGLE_FLOAT);
-          overwriteAccessors2(audioParam, "value", (get8) => () => get8.call(audioParam), (set) => (value) => {
+          overwriteAccessors2(audioParam, "value", (get3) => () => get3.call(audioParam), (set) => (value) => {
             try {
               set.call(audioParam, value);
             } catch (err) {
@@ -2426,12 +2411,12 @@
   var createNestedArrays = (x, y) => {
     const arrays = [];
     for (let i = 0; i < x; i += 1) {
-      const array = [];
+      const array2 = [];
       const length = typeof y === "number" ? y : y[i];
       for (let j = 0; j < length; j += 1) {
-        array.push(new Float32Array(128));
+        array2.push(new Float32Array(128));
       }
-      arrays.push(array);
+      arrays.push(array2);
     }
     return arrays;
   };
@@ -2466,8 +2451,8 @@
         }
       }
       if (processorConstructor.parameterDescriptors !== void 0 && renderedBuffer !== null) {
-        processorConstructor.parameterDescriptors.forEach(({ name: name2 }, index4) => {
-          copyFromChannel(renderedBuffer, parameters, name2, numberOfInputChannels + index4, i);
+        processorConstructor.parameterDescriptors.forEach(({ name: name2 }, index) => {
+          copyFromChannel(renderedBuffer, parameters, name2, numberOfInputChannels + index, i);
         });
       }
       for (let j = 0; j < options.numberOfInputs; j += 1) {
@@ -2478,8 +2463,8 @@
         }
       }
       try {
-        const potentiallyEmptyInputs = inputs.map((input, index4) => {
-          if (audioNodeConnections.activeInputs[index4].size === 0) {
+        const potentiallyEmptyInputs = inputs.map((input, index) => {
+          if (audioNodeConnections.activeInputs[index].size === 0) {
             return [];
           }
           return input;
@@ -2604,8 +2589,8 @@
                   inputChannelSplitterNodes[i].connect(inputChannelMergerNode, j, i * options.channelCount + j);
                 }
               }
-              for (const [index4, constantSourceNode] of constantSourceNodes.entries()) {
-                constantSourceNode.connect(inputChannelMergerNode, 0, numberOfInputChannels + index4);
+              for (const [index, constantSourceNode] of constantSourceNodes.entries()) {
+                constantSourceNode.connect(inputChannelMergerNode, 0, numberOfInputChannels + index);
                 constantSourceNode.start(0);
               }
               inputChannelMergerNode.connect(partialOfflineAudioContext.destination);
@@ -4525,14 +4510,14 @@
 
   // node_modules/standardized-audio-context/build/es2019/helpers/wrap-analyser-node-get-float-time-domain-data-method.js
   var wrapAnalyserNodeGetFloatTimeDomainDataMethod = (nativeAnalyserNode) => {
-    nativeAnalyserNode.getFloatTimeDomainData = (array) => {
-      const byteTimeDomainData = new Uint8Array(array.length);
+    nativeAnalyserNode.getFloatTimeDomainData = (array2) => {
+      const byteTimeDomainData = new Uint8Array(array2.length);
       nativeAnalyserNode.getByteTimeDomainData(byteTimeDomainData);
       const length = Math.max(byteTimeDomainData.length, nativeAnalyserNode.fftSize);
       for (let i = 0; i < length; i += 1) {
-        array[i] = (byteTimeDomainData[i] - 128) * 78125e-7;
+        array2[i] = (byteTimeDomainData[i] - 128) * 78125e-7;
       }
-      return array;
+      return array2;
     };
   };
 
@@ -4680,7 +4665,7 @@
         channelInterpretation: nativeAudioDestinationNode.channelInterpretation,
         gain: 1
       });
-      overwriteAccessors2(gainNode, "channelCount", (get8) => () => get8.call(gainNode), (set) => (value) => {
+      overwriteAccessors2(gainNode, "channelCount", (get3) => () => get3.call(gainNode), (set) => (value) => {
         set.call(gainNode, value);
         try {
           nativeAudioDestinationNode.channelCount = value;
@@ -4690,11 +4675,11 @@
           }
         }
       });
-      overwriteAccessors2(gainNode, "channelCountMode", (get8) => () => get8.call(gainNode), (set) => (value) => {
+      overwriteAccessors2(gainNode, "channelCountMode", (get3) => () => get3.call(gainNode), (set) => (value) => {
         set.call(gainNode, value);
         nativeAudioDestinationNode.channelCountMode = value;
       });
-      overwriteAccessors2(gainNode, "channelInterpretation", (get8) => () => get8.call(gainNode), (set) => (value) => {
+      overwriteAccessors2(gainNode, "channelInterpretation", (get3) => () => get3.call(gainNode), (set) => (value) => {
         set.call(gainNode, value);
         nativeAudioDestinationNode.channelInterpretation = value;
       });
@@ -4972,9 +4957,9 @@
           inputChannelSplitterNodes[i].connect(inputChannelMergerNode, j, i * options.channelCount + j);
         }
       }
-      const parameterMap = new ReadOnlyMap(processorConstructor.parameterDescriptors === void 0 ? [] : processorConstructor.parameterDescriptors.map(({ name: name2 }, index4) => {
-        const constantSourceNode = constantSourceNodes[index4];
-        constantSourceNode.connect(inputChannelMergerNode, 0, numberOfInputChannels + index4);
+      const parameterMap = new ReadOnlyMap(processorConstructor.parameterDescriptors === void 0 ? [] : processorConstructor.parameterDescriptors.map(({ name: name2 }, index) => {
+        const constantSourceNode = constantSourceNodes[index];
+        constantSourceNode.connect(inputChannelMergerNode, 0, numberOfInputChannels + index);
         constantSourceNode.start(0);
         return [name2, constantSourceNode.offset];
       }));
@@ -5126,8 +5111,8 @@
               }
             }
             if (processorConstructor.parameterDescriptors !== void 0) {
-              processorConstructor.parameterDescriptors.forEach(({ name: name2 }, index4) => {
-                copyFromChannel(inputBuffer, parameters, name2, numberOfInputChannels + index4, i);
+              processorConstructor.parameterDescriptors.forEach(({ name: name2 }, index) => {
+                copyFromChannel(inputBuffer, parameters, name2, numberOfInputChannels + index, i);
               });
             }
             for (let j = 0; j < options.numberOfInputs; j += 1) {
@@ -5138,21 +5123,21 @@
               }
             }
             try {
-              const potentiallyEmptyInputs = inputs.map((input, index4) => {
-                const activeInput = activeInputs[index4];
+              const potentiallyEmptyInputs = inputs.map((input, index) => {
+                const activeInput = activeInputs[index];
                 if (activeInput.size > 0) {
-                  activeInputIndexes.set(index4, bufferSize / 128);
+                  activeInputIndexes.set(index, bufferSize / 128);
                   return input;
                 }
-                const count = activeInputIndexes.get(index4);
+                const count = activeInputIndexes.get(index);
                 if (count === void 0) {
                   return [];
                 }
                 if (input.every((channelData) => channelData.every((sample) => sample === 0))) {
                   if (count === 1) {
-                    activeInputIndexes.delete(index4);
+                    activeInputIndexes.delete(index);
                   } else {
-                    activeInputIndexes.set(index4, count - 1);
+                    activeInputIndexes.set(index, count - 1);
                   }
                 }
                 return input;
@@ -5427,7 +5412,7 @@
       if (options.channelCount > 2) {
         throw createNotSupportedError2();
       }
-      overwriteAccessors2(nativeConvolverNode, "channelCount", (get8) => () => get8.call(nativeConvolverNode), (set) => (value) => {
+      overwriteAccessors2(nativeConvolverNode, "channelCount", (get3) => () => get3.call(nativeConvolverNode), (set) => (value) => {
         if (value > 2) {
           throw createNotSupportedError2();
         }
@@ -5436,7 +5421,7 @@
       if (options.channelCountMode === "max") {
         throw createNotSupportedError2();
       }
-      overwriteAccessors2(nativeConvolverNode, "channelCountMode", (get8) => () => get8.call(nativeConvolverNode), (set) => (value) => {
+      overwriteAccessors2(nativeConvolverNode, "channelCountMode", (get3) => () => get3.call(nativeConvolverNode), (set) => (value) => {
         if (value === "max") {
           throw createNotSupportedError2();
         }
@@ -5778,7 +5763,7 @@
           getFirstSample2(inputBuffer, buffer, 1),
           getFirstSample2(inputBuffer, buffer, 2)
         ];
-        if (orientation.some((value, index4) => value !== lastOrientation[index4])) {
+        if (orientation.some((value, index) => value !== lastOrientation[index])) {
           pannerNode.setOrientation(...orientation);
           lastOrientation = orientation;
         }
@@ -5787,7 +5772,7 @@
           getFirstSample2(inputBuffer, buffer, 4),
           getFirstSample2(inputBuffer, buffer, 5)
         ];
-        if (positon.some((value, index4) => value !== lastPosition[index4])) {
+        if (positon.some((value, index) => value !== lastPosition[index])) {
           pannerNode.setPosition(...positon);
           lastPosition = positon;
         }
@@ -6310,7 +6295,7 @@
       assignNativeAudioNodeOption(nativeWaveShaperNode, options, "oversample");
       let disconnectNativeAudioBufferSourceNode = null;
       let isConnected = false;
-      overwriteAccessors2(nativeWaveShaperNode, "curve", (get8) => () => get8.call(nativeWaveShaperNode), (set) => (value) => {
+      overwriteAccessors2(nativeWaveShaperNode, "curve", (get3) => () => get3.call(nativeWaveShaperNode), (set) => (value) => {
         set.call(nativeWaveShaperNode, value);
         if (isConnected) {
           if (isDCCurve2(value) && disconnectNativeAudioBufferSourceNode === null) {
@@ -6879,12 +6864,12 @@
                 proxy.positionX,
                 proxy.positionY,
                 proxy.positionZ
-              ].map(async (audioParam, index4) => {
+              ].map(async (audioParam, index) => {
                 const nativeConstantSourceNode = createNativeConstantSourceNode2(partialOfflineAudioContext, {
                   channelCount: 1,
                   channelCountMode: "explicit",
                   channelInterpretation: "discrete",
-                  offset: index4 === 0 ? 1 : 0
+                  offset: index === 0 ? 1 : 0
                 });
                 await renderAutomation2(partialOfflineAudioContext, audioParam, nativeConstantSourceNode.offset);
                 return nativeConstantSourceNode;
@@ -6920,7 +6905,7 @@
           for (let i = 128; i < renderedBuffer.length; i += 128) {
             const orientation = [channelDatas[0][i], channelDatas[1][i], channelDatas[2][i]];
             const positon = [channelDatas[3][i], channelDatas[4][i], channelDatas[5][i]];
-            if (orientation.some((value, index4) => value !== lastOrientation[index4]) || positon.some((value, index4) => value !== lastPosition[index4])) {
+            if (orientation.some((value, index) => value !== lastOrientation[index]) || positon.some((value, index) => value !== lastPosition[index])) {
               lastOrientation = orientation;
               lastPosition = positon;
               const currentTime = i / nativeOfflineAudioContext.sampleRate;
@@ -7388,8 +7373,8 @@
       if (nativeAudioBufferSourceNode.buffer === null) {
         nativeAudioBufferSourceNode.buffer = nullifiedBuffer;
       }
-      overwriteAccessors2(nativeAudioBufferSourceNode, "buffer", (get8) => () => {
-        const value = get8.call(nativeAudioBufferSourceNode);
+      overwriteAccessors2(nativeAudioBufferSourceNode, "buffer", (get3) => () => {
+        const value = get3.call(nativeAudioBufferSourceNode);
         return value === nullifiedBuffer ? null : value;
       }, (set) => (value) => {
         return set.call(nativeAudioBufferSourceNode, value === null ? nullifiedBuffer : value);
@@ -7453,8 +7438,8 @@
     while (!prototype.hasOwnProperty(property)) {
       prototype = Object.getPrototypeOf(prototype);
     }
-    const { get: get8, set } = Object.getOwnPropertyDescriptor(prototype, property);
-    Object.defineProperty(object, property, { get: createGetter(get8), set: createSetter(set) });
+    const { get: get3, set } = Object.getOwnPropertyDescriptor(prototype, property);
+    Object.defineProperty(object, property, { get: createGetter(get3), set: createSetter(set) });
   };
 
   // node_modules/standardized-audio-context/build/es2019/helpers/sanitize-audio-worklet-node-options.js
@@ -7869,10 +7854,10 @@
 
   // node_modules/tslib/tslib.es6.mjs
   function __decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
+    var c = arguments.length, r2 = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r2 = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r2 = (c < 3 ? d(r2) : c > 3 ? d(target, key, r2) : d(target, key)) || r2;
+    return c > 3 && r2 && Object.defineProperty(target, key, r2), r2;
   }
   function __awaiter(thisArg, _arguments, P, generator) {
     function adopt(value) {
@@ -7884,15 +7869,15 @@
       function fulfilled(value) {
         try {
           step(generator.next(value));
-        } catch (e) {
-          reject(e);
+        } catch (e2) {
+          reject(e2);
         }
       }
       function rejected(value) {
         try {
           step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
+        } catch (e2) {
+          reject(e2);
         }
       }
       function step(result) {
@@ -7955,7 +7940,7 @@
       if (this._type === "worker") {
         try {
           this._createWorker();
-        } catch (e) {
+        } catch (e2) {
           this._type = "timeout";
           this._createClock();
         }
@@ -8050,7 +8035,7 @@
     return deepMerge(target, ...sources);
   }
   function deepEquals(arrayA, arrayB) {
-    return arrayA.length === arrayB.length && arrayA.every((element, index4) => arrayB[index4] === element);
+    return arrayA.length === arrayB.length && arrayA.every((element, index) => arrayB[index] === element);
   }
   function optionsFromArguments(defaults, argsArray, keys = [], objKey) {
     const opts = {};
@@ -8201,8 +8186,8 @@
         assert(GTE(event.time, lastValue.time), "The time must be greater than or equal to the last scheduled time");
         this._timeline.push(event);
       } else {
-        const index4 = this._search(event.time);
-        this._timeline.splice(index4 + 1, 0, event);
+        const index = this._search(event.time);
+        this._timeline.splice(index + 1, 0, event);
       }
       if (this.length > this.memory) {
         const diff = this.length - this.memory;
@@ -8216,9 +8201,9 @@
      * @returns {Timeline} this
      */
     remove(event) {
-      const index4 = this._timeline.indexOf(event);
-      if (index4 !== -1) {
-        this._timeline.splice(index4, 1);
+      const index = this._timeline.indexOf(event);
+      if (index !== -1) {
+        this._timeline.splice(index, 1);
       }
       return this;
     }
@@ -8227,9 +8212,9 @@
      * @param  time  The time to query.
      */
     get(time, param = "time") {
-      const index4 = this._search(time, param);
-      if (index4 !== -1) {
-        return this._timeline[index4];
+      const index = this._search(time, param);
+      if (index !== -1) {
+        return this._timeline[index];
       } else {
         return null;
       }
@@ -8254,9 +8239,9 @@
      * @param  time  The time to query.
      */
     getAfter(time, param = "time") {
-      const index4 = this._search(time, param);
-      if (index4 + 1 < this._timeline.length) {
-        return this._timeline[index4 + 1];
+      const index = this._search(time, param);
+      if (index + 1 < this._timeline.length) {
+        return this._timeline[index + 1];
       } else {
         return null;
       }
@@ -8270,9 +8255,9 @@
       if (len > 0 && this._timeline[len - 1].time < time) {
         return this._timeline[len - 1];
       }
-      const index4 = this._search(time);
-      if (index4 - 1 >= 0) {
-        return this._timeline[index4 - 1];
+      const index = this._search(time);
+      if (index - 1 >= 0) {
+        return this._timeline[index - 1];
       } else {
         return null;
       }
@@ -8283,19 +8268,19 @@
      */
     cancel(after) {
       if (this._timeline.length > 1) {
-        let index4 = this._search(after);
-        if (index4 >= 0) {
-          if (EQ(this._timeline[index4].time, after)) {
-            for (let i = index4; i >= 0; i--) {
+        let index = this._search(after);
+        if (index >= 0) {
+          if (EQ(this._timeline[index].time, after)) {
+            for (let i = index; i >= 0; i--) {
               if (EQ(this._timeline[i].time, after)) {
-                index4 = i;
+                index = i;
               } else {
                 break;
               }
             }
-            this._timeline = this._timeline.slice(0, index4);
+            this._timeline = this._timeline.slice(0, index);
           } else {
-            this._timeline = this._timeline.slice(0, index4 + 1);
+            this._timeline = this._timeline.slice(0, index + 1);
           }
         } else {
           this._timeline = [];
@@ -8312,9 +8297,9 @@
      * @param  time  The time to cancel before.
      */
     cancelBefore(time) {
-      const index4 = this._search(time);
-      if (index4 >= 0) {
-        this._timeline = this._timeline.slice(index4 + 1);
+      const index = this._search(time);
+      if (index >= 0) {
+        this._timeline = this._timeline.slice(index + 1);
       }
       return this;
     }
@@ -8324,9 +8309,9 @@
      * @return The event right before the given event
      */
     previousEvent(event) {
-      const index4 = this._timeline.indexOf(event);
-      if (index4 > 0) {
-        return this._timeline[index4 - 1];
+      const index = this._timeline.indexOf(event);
+      if (index > 0) {
+        return this._timeline[index - 1];
       } else {
         return null;
       }
@@ -8944,14 +8929,14 @@
         for (let i = 0; i < arr.length; i++) {
           arr[i] = val;
         }
-        const constant = this._context.createBufferSource();
-        constant.channelCount = 1;
-        constant.channelCountMode = "explicit";
-        constant.buffer = buffer;
-        constant.loop = true;
-        constant.start(0);
-        this._constants.set(val, constant);
-        return constant;
+        const constant2 = this._context.createBufferSource();
+        constant2.channelCount = 1;
+        constant2.channelCountMode = "explicit";
+        constant2.buffer = buffer;
+        constant2.loop = true;
+        constant2.start(0);
+        this._constants.set(val, constant2);
+        return constant2;
       }
     }
     /**
@@ -9272,8 +9257,8 @@
         try {
           yield doneLoading;
         } finally {
-          const index4 = _ToneAudioBuffer.downloads.indexOf(doneLoading);
-          _ToneAudioBuffer.downloads.splice(index4, 1);
+          const index = _ToneAudioBuffer.downloads.indexOf(doneLoading);
+          _ToneAudioBuffer.downloads.splice(index, 1);
         }
         return this;
       });
@@ -9291,13 +9276,13 @@
      * To create a multichannel AudioBuffer, pass in a multidimensional array.
      * @param array The array to fill the audio buffer
      */
-    fromArray(array) {
-      const isMultidimensional = isArray(array) && array[0].length > 0;
-      const channels = isMultidimensional ? array.length : 1;
-      const len = isMultidimensional ? array[0].length : array.length;
+    fromArray(array2) {
+      const isMultidimensional = isArray(array2) && array2[0].length > 0;
+      const channels = isMultidimensional ? array2.length : 1;
+      const len = isMultidimensional ? array2[0].length : array2.length;
       const context2 = getContext();
       const buffer = context2.createBuffer(channels, len, context2.sampleRate);
-      const multiChannelArray = !isMultidimensional && channels === 1 ? [array] : array;
+      const multiChannelArray = !isMultidimensional && channels === 1 ? [array2] : array2;
       for (let c = 0; c < channels; c++) {
         buffer.copyToChannel(multiChannelArray[c], c);
       }
@@ -9438,8 +9423,8 @@
      * @param array The array to fill the audio buffer
      * @return A ToneAudioBuffer created from the array
      */
-    static fromArray(array) {
-      return new _ToneAudioBuffer().fromArray(array);
+    static fromArray(array2) {
+      return new _ToneAudioBuffer().fromArray(array2);
     }
     /**
      * Creates a ToneAudioBuffer from a URL, returns a promise which resolves to a ToneAudioBuffer
@@ -9528,13 +9513,13 @@
      */
     _renderClock(asynchronous) {
       return __awaiter(this, void 0, void 0, function* () {
-        let index4 = 0;
+        let index = 0;
         while (this._duration - this._currentTime >= 0) {
           this.emit("tick");
           this._currentTime += 128 / this.sampleRate;
-          index4++;
+          index++;
           const yieldEvery = Math.floor(this.sampleRate / 128);
-          if (asynchronous && index4 % yieldEvery === 0) {
+          if (asynchronous && index % yieldEvery === 0) {
             yield new Promise((done) => setTimeout(done, 1));
           }
         }
@@ -9616,8 +9601,8 @@
   function ftomf(frequency) {
     return 69 + 12 * Math.log2(frequency / A4);
   }
-  function mtof(midi2) {
-    return A4 * Math.pow(2, (midi2 - 69) / 12);
+  function mtof(midi3) {
+    return A4 * Math.pow(2, (midi3 - 69) / 12);
   }
 
   // node_modules/tone/build/esm/core/type/TimeBase.js
@@ -10010,8 +9995,8 @@
         note: {
           regexp: /^([a-g]{1}(?:b|#|##|x|bb|###|#x|x#|bbb)?)(-?[0-9]+)/i,
           method(pitch2, octave2) {
-            const index4 = noteToScaleIndex[pitch2.toLowerCase()];
-            const noteNumber = index4 + (parseInt(octave2, 10) + 1) * 12;
+            const index = noteToScaleIndex[pitch2.toLowerCase()];
+            const noteNumber = index + (parseInt(octave2, 10) + 1) * 12;
             if (this.defaultUnits === "midi") {
               return noteNumber;
             } else {
@@ -10140,8 +10125,8 @@
      * @param  midi The midi number to convert.
      * @return The corresponding frequency value
      */
-    static mtof(midi2) {
-      return mtof(midi2);
+    static mtof(midi3) {
+      return mtof(midi3);
     }
     /**
      * Convert a frequency value to a MIDI note.
@@ -10445,8 +10430,8 @@
      * @return  The event with the given state before the time
      */
     getLastState(state, time) {
-      const index4 = this._search(time);
-      for (let i = index4; i >= 0; i--) {
+      const index = this._search(time);
+      for (let i = index; i >= 0; i--) {
         const event = this._timeline[i];
         if (event.state === state) {
           return event;
@@ -10460,9 +10445,9 @@
      * @return  The event with the given state after the time
      */
     getNextState(state, time) {
-      const index4 = this._search(time);
-      if (index4 !== -1) {
-        for (let i = index4; i < this._timeline.length; i++) {
+      const index = this._search(time);
+      if (index !== -1) {
+        for (let i = index; i < this._timeline.length; i++) {
           const event = this._timeline[i];
           if (event.state === state) {
             return event;
@@ -11522,15 +11507,15 @@
         value: 1
       });
     }
-    setTargetAtTime(value, time, constant) {
+    setTargetAtTime(value, time, constant2) {
       time = this.toSeconds(time);
       this.setRampPoint(time);
       const computedValue = this._fromType(value);
       const prevEvent = this._events.get(time);
-      const segments = Math.round(Math.max(1 / constant, 1));
+      const segments = Math.round(Math.max(1 / constant2, 1));
       for (let i = 0; i <= segments; i++) {
-        const segTime = constant * i + time;
-        const rampVal = this._exponentialApproach(prevEvent.time, prevEvent.value, computedValue, constant, segTime);
+        const segTime = constant2 * i + time;
+        const rampVal = this._exponentialApproach(prevEvent.time, prevEvent.value, computedValue, constant2, segTime);
         this.linearRampToValueAtTime(this._toType(rampVal), segTime);
       }
       return this;
@@ -11864,24 +11849,24 @@
       let lastState = memoizedEvent ? memoizedEvent : stopEvent;
       let elapsedTicks = memoizedEvent ? memoizedEvent.ticks : 0;
       let eventToMemoize = null;
-      this._state.forEachBetween(lastState.time, computedTime + this.sampleTime, (e) => {
+      this._state.forEachBetween(lastState.time, computedTime + this.sampleTime, (e2) => {
         let periodStartTime = lastState.time;
-        const offsetEvent = this._tickOffset.get(e.time);
+        const offsetEvent = this._tickOffset.get(e2.time);
         if (offsetEvent && offsetEvent.time >= lastState.time) {
           elapsedTicks = offsetEvent.ticks;
           periodStartTime = offsetEvent.time;
         }
-        if (lastState.state === "started" && e.state !== "started") {
-          elapsedTicks += this.frequency.getTicksAtTime(e.time) - this.frequency.getTicksAtTime(periodStartTime);
-          if (e.time !== tmpEvent.time) {
+        if (lastState.state === "started" && e2.state !== "started") {
+          elapsedTicks += this.frequency.getTicksAtTime(e2.time) - this.frequency.getTicksAtTime(periodStartTime);
+          if (e2.time !== tmpEvent.time) {
             eventToMemoize = {
-              state: e.state,
-              time: e.time,
+              state: e2.state,
+              time: e2.time,
               ticks: elapsedTicks
             };
           }
         }
-        lastState = e;
+        lastState = e2;
       });
       this._state.remove(tmpEvent);
       if (eventToMemoize) {
@@ -11925,24 +11910,24 @@
       let lastState = memoizedEvent ? memoizedEvent : stopEvent;
       let elapsedSeconds = memoizedEvent ? memoizedEvent.seconds : 0;
       let eventToMemoize = null;
-      this._state.forEachBetween(lastState.time, time + this.sampleTime, (e) => {
+      this._state.forEachBetween(lastState.time, time + this.sampleTime, (e2) => {
         let periodStartTime = lastState.time;
-        const offsetEvent = this._tickOffset.get(e.time);
+        const offsetEvent = this._tickOffset.get(e2.time);
         if (offsetEvent && offsetEvent.time >= lastState.time) {
           elapsedSeconds = offsetEvent.seconds;
           periodStartTime = offsetEvent.time;
         }
-        if (lastState.state === "started" && e.state !== "started") {
-          elapsedSeconds += e.time - periodStartTime;
-          if (e.time !== tmpEvent.time) {
+        if (lastState.state === "started" && e2.state !== "started") {
+          elapsedSeconds += e2.time - periodStartTime;
+          if (e2.time !== tmpEvent.time) {
             eventToMemoize = {
-              state: e.state,
-              time: e.time,
+              state: e2.state,
+              time: e2.time,
               seconds: elapsedSeconds
             };
           }
         }
-        lastState = e;
+        lastState = e2;
       });
       this._state.remove(tmpEvent);
       if (eventToMemoize) {
@@ -12017,8 +12002,8 @@
         while (nextTickTime < endTime) {
           try {
             callback(nextTickTime, Math.round(this.getTicksAtTime(nextTickTime)));
-          } catch (e) {
-            error = e;
+          } catch (e2) {
+            error = e2;
             break;
           }
           nextTickTime += this.frequency.getDurationOfTicks(1, nextTickTime);
@@ -12210,19 +12195,19 @@
       this._lastUpdate = endTime;
       this.log("loop", startTime, endTime);
       if (startTime !== endTime) {
-        this._state.forEachBetween(startTime, endTime, (e) => {
-          switch (e.state) {
+        this._state.forEachBetween(startTime, endTime, (e2) => {
+          switch (e2.state) {
             case "started":
-              const offset = this._tickSource.getTicksAtTime(e.time);
-              this.emit("start", e.time, offset);
+              const offset = this._tickSource.getTicksAtTime(e2.time);
+              this.emit("start", e2.time, offset);
               break;
             case "stopped":
-              if (e.time !== 0) {
-                this.emit("stop", e.time);
+              if (e2.time !== 0) {
+                this.emit("stop", e2.time);
               }
               break;
             case "paused":
-              this.emit("pause", e.time);
+              this.emit("pause", e2.time);
               break;
           }
         });
@@ -13207,12 +13192,12 @@
      * shaper.setMap((val, index) => (val + 1) * 5);
      */
     setMap(mapping, length = 1024) {
-      const array = new Float32Array(length);
+      const array2 = new Float32Array(length);
       for (let i = 0, len = length; i < len; i++) {
         const normalized = i / (len - 1) * 2 - 1;
-        array[i] = mapping(normalized, i);
+        array2[i] = mapping(normalized, i);
       }
-      this.curve = array;
+      this.curve = array2;
       return this;
     }
     /**
@@ -14564,9 +14549,9 @@
           this._oscillator.type = type;
         }
       } else {
-        const cache5 = this._getCachedPeriodicWave();
-        if (isDefined(cache5)) {
-          const { partials, wave } = cache5;
+        const cache4 = this._getCachedPeriodicWave();
+        if (isDefined(cache4)) {
+          const { partials, wave } = cache4;
           this._wave = wave;
           this._partials = partials;
           if (this._oscillator !== null) {
@@ -14658,42 +14643,42 @@
         }
         this._partials = [];
       }
-      for (let n = 1; n < periodicWaveSize; ++n) {
-        const piFactor = 2 / (n * Math.PI);
+      for (let n2 = 1; n2 < periodicWaveSize; ++n2) {
+        const piFactor = 2 / (n2 * Math.PI);
         let b;
         switch (type) {
           case "sine":
-            b = n <= partialCount ? 1 : 0;
-            this._partials[n - 1] = b;
+            b = n2 <= partialCount ? 1 : 0;
+            this._partials[n2 - 1] = b;
             break;
           case "square":
-            b = n & 1 ? 2 * piFactor : 0;
-            this._partials[n - 1] = b;
+            b = n2 & 1 ? 2 * piFactor : 0;
+            this._partials[n2 - 1] = b;
             break;
           case "sawtooth":
-            b = piFactor * (n & 1 ? 1 : -1);
-            this._partials[n - 1] = b;
+            b = piFactor * (n2 & 1 ? 1 : -1);
+            this._partials[n2 - 1] = b;
             break;
           case "triangle":
-            if (n & 1) {
-              b = 2 * (piFactor * piFactor) * (n - 1 >> 1 & 1 ? -1 : 1);
+            if (n2 & 1) {
+              b = 2 * (piFactor * piFactor) * (n2 - 1 >> 1 & 1 ? -1 : 1);
             } else {
               b = 0;
             }
-            this._partials[n - 1] = b;
+            this._partials[n2 - 1] = b;
             break;
           case "custom":
-            b = this._partials[n - 1];
+            b = this._partials[n2 - 1];
             break;
           default:
             throw new TypeError("Oscillator: invalid type: " + type);
         }
         if (b !== 0) {
-          real[n] = -b * Math.sin(phase * n);
-          imag[n] = b * Math.cos(phase * n);
+          real[n2] = -b * Math.sin(phase * n2);
+          imag[n2] = b * Math.cos(phase * n2);
         } else {
-          real[n] = 0;
-          imag[n] = 0;
+          real[n2] = 0;
+          imag[n2] = 0;
         }
       }
       return [real, imag];
@@ -16457,9 +16442,9 @@
     }
     rippleCurve[curveLen - 1] = 1;
     const stairsCurve = [];
-    const steps2 = 5;
+    const steps = 5;
     for (i = 0; i < curveLen; i++) {
-      stairsCurve[i] = Math.ceil(i / (curveLen - 1) * steps2) / steps2;
+      stairsCurve[i] = Math.ceil(i / (curveLen - 1) * steps) / steps;
     }
     const sineCurve = [];
     for (i = 0; i < curveLen; i++) {
@@ -16610,10 +16595,10 @@
      * // trigger "C4" for the duration of an 8th note
      * synth.triggerAttackRelease("C4", "8n");
      */
-    triggerAttackRelease(note2, duration, time, velocity) {
+    triggerAttackRelease(note3, duration, time, velocity) {
       const computedTime = this.toSeconds(time);
       const computedDuration = this.toSeconds(duration);
-      this.triggerAttack(note2, computedTime, velocity);
+      this.triggerAttack(note3, computedTime, velocity);
       this.triggerRelease(computedTime + computedDuration);
       return this;
     }
@@ -16655,11 +16640,11 @@
      * // trigger the note a half second from now at half velocity
      * synth.triggerAttack("C4", "+0.5", 0.5);
      */
-    triggerAttack(note2, time, velocity = 1) {
-      this.log("triggerAttack", note2, time, velocity);
+    triggerAttack(note3, time, velocity = 1) {
+      this.log("triggerAttack", note3, time, velocity);
       const seconds = this.toSeconds(time);
       this._triggerEnvelopeAttack(seconds, velocity);
-      this.setNote(note2, seconds);
+      this.setNote(note3, seconds);
       return this;
     }
     /**
@@ -16688,9 +16673,9 @@
      * // change to F#6 in one quarter note from now.
      * synth.setNote("F#6", "+4n");
      */
-    setNote(note2, time) {
+    setNote(note3, time) {
       const computedTime = this.toSeconds(time);
-      const computedFrequency = note2 instanceof FrequencyClass ? note2.toFrequency() : note2;
+      const computedFrequency = note3 instanceof FrequencyClass ? note3.toFrequency() : note3;
       if (this.portamento > 0 && this.getLevelAtTime(computedTime) > 0.05) {
         const portTime = this.toSeconds(this.portamento);
         this.frequency.exponentialRampTo(computedFrequency, portTime, computedTime);
@@ -16834,9 +16819,9 @@
         pitchDecay: 0.05
       });
     }
-    setNote(note2, time) {
+    setNote(note3, time) {
       const seconds = this.toSeconds(time);
-      const hertz = this.toFrequency(note2 instanceof FrequencyClass ? note2.toFrequency() : note2);
+      const hertz = this.toFrequency(note3 instanceof FrequencyClass ? note3.toFrequency() : note3);
       const maxNote = hertz * this.octaves;
       this.oscillator.frequency.setValueAtTime(maxNote, seconds);
       this.oscillator.frequency.exponentialRampToValueAtTime(hertz, seconds + this.toSeconds(this.pitchDecay));
@@ -17075,12 +17060,12 @@
       this.name = "Sampler";
       this._activeSources = /* @__PURE__ */ new Map();
       const urlMap = {};
-      Object.keys(options.urls).forEach((note2) => {
-        const noteNumber = parseInt(note2, 10);
-        assert(isNote(note2) || isNumber(noteNumber) && isFinite(noteNumber), `url key is neither a note or midi pitch: ${note2}`);
-        if (isNote(note2)) {
-          const mid = new FrequencyClass(this.context, note2).toMidi();
-          urlMap[mid] = options.urls[note2];
+      Object.keys(options.urls).forEach((note3) => {
+        const noteNumber = parseInt(note3, 10);
+        assert(isNote(note3) || isNumber(noteNumber) && isFinite(noteNumber), `url key is neither a note or midi pitch: ${note3}`);
+        if (isNote(note3)) {
+          const mid = new FrequencyClass(this.context, note3).toMidi();
+          urlMap[mid] = options.urls[note3];
         } else if (isNumber(noteNumber) && isFinite(noteNumber)) {
           urlMap[noteNumber] = options.urls[noteNumber];
         }
@@ -17112,35 +17097,35 @@
     /**
      * Returns the difference in steps between the given midi note at the closets sample.
      */
-    _findClosest(midi2) {
+    _findClosest(midi3) {
       const MAX_INTERVAL = 96;
       let interval2 = 0;
       while (interval2 < MAX_INTERVAL) {
-        if (this._buffers.has(midi2 + interval2)) {
+        if (this._buffers.has(midi3 + interval2)) {
           return -interval2;
-        } else if (this._buffers.has(midi2 - interval2)) {
+        } else if (this._buffers.has(midi3 - interval2)) {
           return interval2;
         }
         interval2++;
       }
-      throw new Error(`No available buffers for note: ${midi2}`);
+      throw new Error(`No available buffers for note: ${midi3}`);
     }
     /**
      * @param  notes	The note to play, or an array of notes.
      * @param  time     When to play the note
      * @param  velocity The velocity to play the sample back.
      */
-    triggerAttack(notes2, time, velocity = 1) {
-      this.log("triggerAttack", notes2, time, velocity);
-      if (!Array.isArray(notes2)) {
-        notes2 = [notes2];
+    triggerAttack(notes, time, velocity = 1) {
+      this.log("triggerAttack", notes, time, velocity);
+      if (!Array.isArray(notes)) {
+        notes = [notes];
       }
-      notes2.forEach((note2) => {
-        const midiFloat = ftomf(new FrequencyClass(this.context, note2).toFrequency());
-        const midi2 = Math.round(midiFloat);
-        const remainder = midiFloat - midi2;
-        const difference = this._findClosest(midi2);
-        const closestNote = midi2 - difference;
+      notes.forEach((note3) => {
+        const midiFloat = ftomf(new FrequencyClass(this.context, note3).toFrequency());
+        const midi3 = Math.round(midiFloat);
+        const remainder = midiFloat - midi3;
+        const difference = this._findClosest(midi3);
+        const closestNote = midi3 - difference;
         const buffer = this._buffers.get(closestNote);
         const playbackRate = intervalToFrequencyRatio(difference + remainder);
         const source = new ToneBufferSource({
@@ -17152,16 +17137,16 @@
           playbackRate
         }).connect(this.output);
         source.start(time, 0, buffer.duration / playbackRate, velocity);
-        if (!isArray(this._activeSources.get(midi2))) {
-          this._activeSources.set(midi2, []);
+        if (!isArray(this._activeSources.get(midi3))) {
+          this._activeSources.set(midi3, []);
         }
-        this._activeSources.get(midi2).push(source);
+        this._activeSources.get(midi3).push(source);
         source.onended = () => {
-          if (this._activeSources && this._activeSources.has(midi2)) {
-            const sources = this._activeSources.get(midi2);
-            const index4 = sources.indexOf(source);
-            if (index4 !== -1) {
-              sources.splice(index4, 1);
+          if (this._activeSources && this._activeSources.has(midi3)) {
+            const sources = this._activeSources.get(midi3);
+            const index = sources.indexOf(source);
+            if (index !== -1) {
+              sources.splice(index, 1);
             }
           }
         };
@@ -17172,20 +17157,20 @@
      * @param  notes	The note to release, or an array of notes.
      * @param  time     	When to release the note.
      */
-    triggerRelease(notes2, time) {
-      this.log("triggerRelease", notes2, time);
-      if (!Array.isArray(notes2)) {
-        notes2 = [notes2];
+    triggerRelease(notes, time) {
+      this.log("triggerRelease", notes, time);
+      if (!Array.isArray(notes)) {
+        notes = [notes];
       }
-      notes2.forEach((note2) => {
-        const midi2 = new FrequencyClass(this.context, note2).toMidi();
-        if (this._activeSources.has(midi2) && this._activeSources.get(midi2).length) {
-          const sources = this._activeSources.get(midi2);
+      notes.forEach((note3) => {
+        const midi3 = new FrequencyClass(this.context, note3).toMidi();
+        if (this._activeSources.has(midi3) && this._activeSources.get(midi3).length) {
+          const sources = this._activeSources.get(midi3);
           time = this.toSeconds(time);
           sources.forEach((source) => {
             source.stop(time);
           });
-          this._activeSources.set(midi2, []);
+          this._activeSources.set(midi3, []);
         }
       });
       return this;
@@ -17218,17 +17203,17 @@
      * @param  time     When to start the attack
      * @param  velocity The velocity of the attack
      */
-    triggerAttackRelease(notes2, duration, time, velocity = 1) {
+    triggerAttackRelease(notes, duration, time, velocity = 1) {
       const computedTime = this.toSeconds(time);
-      this.triggerAttack(notes2, computedTime, velocity);
+      this.triggerAttack(notes, computedTime, velocity);
       if (isArray(duration)) {
-        assert(isArray(notes2), "notes must be an array when duration is array");
-        notes2.forEach((note2, index4) => {
-          const d = duration[Math.min(index4, duration.length - 1)];
-          this.triggerRelease(note2, computedTime + this.toSeconds(d));
+        assert(isArray(notes), "notes must be an array when duration is array");
+        notes.forEach((note3, index) => {
+          const d = duration[Math.min(index, duration.length - 1)];
+          this.triggerRelease(note3, computedTime + this.toSeconds(d));
         });
       } else {
-        this.triggerRelease(notes2, computedTime + this.toSeconds(duration));
+        this.triggerRelease(notes, computedTime + this.toSeconds(duration));
       }
       return this;
     }
@@ -17238,13 +17223,13 @@
      * @param  url  Either the url of the buffer, or a buffer which will be added with the given name.
      * @param  callback  The callback to invoke when the url is loaded.
      */
-    add(note2, url, callback) {
-      assert(isNote(note2) || isFinite(note2), `note must be a pitch or midi: ${note2}`);
-      if (isNote(note2)) {
-        const mid = new FrequencyClass(this.context, note2).toMidi();
+    add(note3, url, callback) {
+      assert(isNote(note3) || isFinite(note3), `note must be a pitch or midi: ${note3}`);
+      if (isNote(note3)) {
+        const mid = new FrequencyClass(this.context, note3).toMidi();
         this._buffers.add(mid, url, callback);
       } else {
-        this._buffers.add(note2, url, callback);
+        this._buffers.add(note3, url, callback);
       }
       return this;
     }
@@ -17644,6 +17629,7 @@
   ];
   var STEPS_TO_OCTS = FIFTHS.map((fifths) => Math.floor(fifths * 7 / 12));
   function coordinates(pitch2) {
+    if (!isPitch(pitch2)) return [NaN];
     const { step, alt, oct, dir = 1 } = pitch2;
     const f = FIFTHS[step] + 7 * alt;
     if (oct === void 0) return [dir * f];
@@ -17660,6 +17646,10 @@
     6
   ];
   function pitch(coord) {
+    if (!Array.isArray(coord)) return {
+      step: NaN,
+      alt: NaN
+    };
     const [f, o, dir] = coord;
     const step = FIFTHS_TO_STEPS[unaltered(f)];
     const alt = Math.floor((f + 1) / 7);
@@ -17681,7 +17671,7 @@
   }
 
   // node_modules/@tonaljs/pitch-interval/dist/index.mjs
-  var fillStr = (s, n) => Array(Math.abs(n) + 1).join(s);
+  var fillStr = (s, n2) => Array(Math.abs(n2) + 1).join(s);
   var NoInterval = Object.freeze({
     empty: true,
     name: "",
@@ -17697,11 +17687,13 @@
     coord: [],
     oct: NaN
   });
-  var REGEX = /* @__PURE__ */ new RegExp("^(?:([-+]?\\d+)(d{1,4}|m|M|P|A{1,4})|(AA|A|P|M|m|d|dd)([-+]?\\d+))$");
+  var REGEX = /* @__PURE__ */ new RegExp("^(?:([-+]?\\d+)(d+|m|M|P|A+)|(A+|P|M|m|d+)([-+]?\\d+)|([-+])(A+|P|M|m|d+)(\\d+))$");
   function tokenizeInterval(str) {
     const m = REGEX.exec(`${str}`);
     if (m === null) return ["", ""];
-    return m[1] ? [m[1], m[2]] : [m[4], m[3]];
+    if (m[1]) return [m[1], m[2]];
+    if (m[3]) return [m[4], m[3]];
+    return [m[5] + m[7], m[6]];
   }
   var cache = /* @__PURE__ */ new Map();
   function interval(src) {
@@ -17733,11 +17725,11 @@
     const q = tokens[1];
     const step = (Math.abs(num) - 1) % 7;
     const t = TYPES[step];
-    if (t === "M" && q === "P") return NoInterval;
+    if (t === "M" ? q === "P" : q === "M" || q === "m") return NoInterval;
     const type = t === "M" ? "majorable" : "perfectable";
     const name2 = "" + num + q;
     const dir = num < 0 ? -1 : 1;
-    const simple = num === 8 || num === -8 ? num : dir * (step + 1);
+    const simple = dir * (step === 0 && Math.abs(num) > 1 ? 8 : step + 1);
     const alt = qToAlt(type, q);
     const oct = Math.floor((Math.abs(num) - 1) / 7);
     return {
@@ -17762,9 +17754,11 @@
     };
   }
   function coordToInterval(coord, forceDescending) {
+    if (!Array.isArray(coord)) return NoInterval;
     const [f, o = 0] = coord;
-    const isDescending = f * 7 + o * 12 < 0;
-    return interval(pitch(forceDescending || isDescending ? [
+    const steps = f * 4 + o * 7;
+    const isDescending = steps < 0 || steps === 0 && f * 7 + o * 12 < 0;
+    const ivl = forceDescending || isDescending ? [
       -f,
       -o,
       -1
@@ -17772,7 +17766,8 @@
       f,
       o,
       1
-    ]));
+    ];
+    return interval(pitch(ivl));
   }
   function qToAlt(type, q) {
     return q === "M" && type === "majorable" || q === "P" && type === "perfectable" ? 0 : q === "m" && type === "majorable" ? -1 : /^A+$/.test(q) ? q.length : /^d+$/.test(q) ? -1 * (type === "perfectable" ? q.length : q.length + 1) : 0;
@@ -17794,7 +17789,7 @@
   }
 
   // node_modules/@tonaljs/pitch-note/dist/index.mjs
-  var fillStr2 = (s, n) => Array(Math.abs(n) + 1).join(s);
+  var fillStr2 = (s, n2) => Array(Math.abs(n2) + 1).join(s);
   var NoNote = Object.freeze({
     empty: true,
     name: "",
@@ -17811,17 +17806,17 @@
   });
   var cache2 = /* @__PURE__ */ new Map();
   var stepToLetter = (step) => "CDEFGAB".charAt(step);
-  var altToAcc = (alt) => alt < 0 ? fillStr2("b", -alt) : fillStr2("#", alt);
-  var accToAlt = (acc) => acc[0] === "b" ? -acc.length : acc.length;
+  var altToAcc = (alt) => !Number.isInteger(alt) ? "" : alt < 0 ? fillStr2("b", -alt) : fillStr2("#", alt);
+  var accToAlt = (acc) => typeof acc !== "string" ? 0 : acc[0] === "b" ? -acc.length : acc.length;
   function note(src) {
     const stringSrc = JSON.stringify(src);
-    const cached3 = cache2.get(stringSrc);
-    if (cached3) return cached3;
+    const cached2 = cache2.get(stringSrc);
+    if (cached2) return cached2;
     const value = typeof src === "string" ? parse2(src) : isPitch(src) ? note(pitchName2(src)) : isNamedPitch(src) ? note(src.name) : NoNote;
     if (!value.empty) cache2.set(stringSrc, value);
     return value;
   }
-  var REGEX2 = /^([a-gA-G]?)(#{1,}|b{1,}|x{1,}|)(-?\d*)\s*(.*)$/;
+  var REGEX2 = /^([a-gA-G]?)(#{1,}|b{1,}|x{1,}|)(-?\d+|)\s*(.*)$/;
   function tokenizeNote(str) {
     const m = REGEX2.exec(str);
     return m ? [
@@ -17839,7 +17834,7 @@
   function coordToNote(noteCoord) {
     return note(pitch(noteCoord));
   }
-  var mod = (n, m) => (n % m + m) % m;
+  var mod = (n2, m) => (n2 % m + m) % m;
   var SEMI = [
     0,
     2,
@@ -17857,27 +17852,31 @@
     const octStr = tokens[2];
     const step = (letter.charCodeAt(0) + 3) % 7;
     const alt = accToAlt(acc);
-    const oct = octStr.length ? +octStr : void 0;
+    const oct = octStr.length ? Number(octStr) || 0 : void 0;
     const coord = coordinates({
       step,
       alt,
       oct
     });
-    const name2 = letter + acc + octStr;
+    const name2 = pitchName2({
+      step,
+      alt,
+      oct
+    });
     const pc = letter + acc;
-    const chroma3 = (SEMI[step] + alt + 120) % 12;
+    const chroma2 = (SEMI[step] + alt + 120) % 12;
     const height = oct === void 0 ? mod(SEMI[step] + alt, 12) - 1188 : SEMI[step] + alt + 12 * (oct + 1);
-    const midi2 = height >= 0 && height <= 127 ? height : null;
+    const midi3 = height >= 0 && height <= 127 ? height : null;
     return {
       empty: false,
       acc,
       alt,
-      chroma: chroma3,
+      chroma: chroma2,
       coord,
       freq: oct === void 0 ? null : Math.pow(2, (height - 69) / 12) * 440,
       height,
       letter,
-      midi: midi2,
+      midi: midi3,
       name: name2,
       oct,
       pc,
@@ -17898,15 +17897,8 @@
     const intervalCoord = Array.isArray(intervalName) ? intervalName : interval(intervalName).coord;
     if (note$1.empty || !intervalCoord || intervalCoord.length < 2) return "";
     const noteCoord = note$1.coord;
-    return coordToNote(noteCoord.length === 1 ? [noteCoord[0] + intervalCoord[0]] : [noteCoord[0] + intervalCoord[0], noteCoord[1] + intervalCoord[1]]).name;
-  }
-  function tonicIntervalsTransposer(intervals, tonic) {
-    const len = intervals.length;
-    return (normalized) => {
-      if (!tonic) return "";
-      const index4 = normalized < 0 ? (len - -normalized % len) % len : normalized % len;
-      return transpose(transpose(tonic, [0, Math.floor(normalized / len)]), intervals[index4]);
-    };
+    const tr2 = noteCoord.length === 1 ? [noteCoord[0] + intervalCoord[0]] : [noteCoord[0] + intervalCoord[0], noteCoord[1] + intervalCoord[1]];
+    return coordToNote(tr2).name;
   }
   function distance(fromNote, toNote) {
     const from = note(fromNote);
@@ -17915,1254 +17907,13 @@
     const fcoord = from.coord;
     const tcoord = to.coord;
     const fifths = tcoord[0] - fcoord[0];
-    const octs = fcoord.length === 2 && tcoord.length === 2 ? tcoord[1] - fcoord[1] : -Math.floor(fifths * 7 / 12);
-    const forceDescending = to.height === from.height && to.midi !== null && from.oct === to.oct && from.step > to.step;
-    return coordToInterval([fifths, octs], forceDescending).name;
-  }
-
-  // node_modules/@tonaljs/collection/dist/index.mjs
-  function rotate(times, arr) {
-    const len = arr.length;
-    const n = (times % len + len) % len;
-    return arr.slice(n, len).concat(arr.slice(0, n));
-  }
-  function compact(arr) {
-    return arr.filter((n) => n === 0 || n);
-  }
-
-  // node_modules/@tonaljs/pcset/dist/index.mjs
-  var EmptyPcset = {
-    empty: true,
-    name: "",
-    setNum: 0,
-    chroma: "000000000000",
-    normalized: "000000000000",
-    intervals: []
-  };
-  var setNumToChroma = (num) => Number(num).toString(2).padStart(12, "0");
-  var chromaToNumber = (chroma3) => parseInt(chroma3, 2);
-  var REGEX3 = /^[01]{12}$/;
-  function isChroma(set) {
-    return REGEX3.test(set);
-  }
-  var isPcsetNum = (set) => typeof set === "number" && set >= 0 && set <= 4095;
-  var isPcset = (set) => set && isChroma(set.chroma);
-  var cache3 = { [EmptyPcset.chroma]: EmptyPcset };
-  function get(src) {
-    const chroma3 = isChroma(src) ? src : isPcsetNum(src) ? setNumToChroma(src) : Array.isArray(src) ? listToChroma(src) : isPcset(src) ? src.chroma : EmptyPcset.chroma;
-    return cache3[chroma3] = cache3[chroma3] || chromaToPcset(chroma3);
-  }
-  var IVLS = [
-    "1P",
-    "2m",
-    "2M",
-    "3m",
-    "3M",
-    "4P",
-    "5d",
-    "5P",
-    "6m",
-    "6M",
-    "7m",
-    "7M"
-  ];
-  function chromaToIntervals(chroma3) {
-    const intervals = [];
-    for (let i = 0; i < 12; i++) if (chroma3.charAt(i) === "1") intervals.push(IVLS[i]);
-    return intervals;
-  }
-  function modes(set, normalize = true) {
-    const binary = get(set).chroma.split("");
-    return compact(binary.map((_, i) => {
-      const r = rotate(i, binary);
-      return normalize && r[0] === "0" ? null : r.join("");
-    }));
-  }
-  function isSubsetOf(set) {
-    const s = get(set).setNum;
-    return (notes2) => {
-      const o = get(notes2).setNum;
-      return s && s !== o && (o & s) === o;
-    };
-  }
-  function isSupersetOf(set) {
-    const s = get(set).setNum;
-    return (notes2) => {
-      const o = get(notes2).setNum;
-      return s && s !== o && (o | s) === o;
-    };
-  }
-  function rotateChroma(v) {
-    return (v << 1 | v >>> 11) & 4095;
-  }
-  function chromaToPcset(chroma3) {
-    const setNum = chromaToNumber(chroma3);
-    if (setNum === 0) return EmptyPcset;
-    let normalizedNum = Infinity;
-    let r = setNum;
-    for (let i = 0; i < 12; i++) {
-      if (r >= 2048 && r < normalizedNum) normalizedNum = r;
-      r = rotateChroma(r);
-    }
-    return {
-      empty: false,
-      name: "",
-      setNum,
-      chroma: chroma3,
-      normalized: setNumToChroma(normalizedNum),
-      intervals: chromaToIntervals(chroma3)
-    };
-  }
-  function listToChroma(set) {
-    if (set.length === 0) return EmptyPcset.chroma;
-    let pitch2;
-    const binary = [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ];
-    for (let i = 0; i < set.length; i++) {
-      pitch2 = note(set[i]);
-      if (pitch2.empty) pitch2 = interval(set[i]);
-      if (!pitch2.empty) binary[pitch2.chroma] = 1;
-    }
-    return binary.join("");
-  }
-
-  // node_modules/@tonaljs/chord-type/dist/index.mjs
-  var CHORDS = [
-    [
-      "1P 3M 5P",
-      "major",
-      "M ^  maj"
-    ],
-    [
-      "1P 3M 5P 7M",
-      "major seventh",
-      "maj7 \u0394 ma7 M7 Maj7 ^7"
-    ],
-    [
-      "1P 3M 5P 7M 9M",
-      "major ninth",
-      "maj9 \u03949 ^9"
-    ],
-    [
-      "1P 3M 5P 7M 9M 11P",
-      "major eleventh",
-      "maj11 Maj11 M11 \u039411 ^11"
-    ],
-    [
-      "1P 3M 5P 7M 9M 13M",
-      "major thirteenth",
-      "maj13 Maj13 ^13"
-    ],
-    [
-      "1P 3M 5P 6M",
-      "sixth",
-      "6 add6 add13 M6"
-    ],
-    [
-      "1P 3M 5P 6M 9M",
-      "sixth added ninth",
-      "6add9 6/9 69 M69"
-    ],
-    [
-      "1P 3M 6m 7M",
-      "major seventh flat sixth",
-      "M7b6 ^7b6"
-    ],
-    [
-      "1P 3M 5P 7M 11A",
-      "major seventh sharp eleventh",
-      "maj#4 \u0394#4 \u0394#11 M7#11 ^7#11 maj7#11"
-    ],
-    [
-      "1P 3m 5P",
-      "minor",
-      "m min -"
-    ],
-    [
-      "1P 3m 5P 7m",
-      "minor seventh",
-      "m7 min7 mi7 -7"
-    ],
-    [
-      "1P 3m 5P 7M",
-      "minor/major seventh",
-      "m/ma7 m/maj7 mM7 mMaj7 m/M7 -\u03947 m\u0394 -^7 -maj7"
-    ],
-    [
-      "1P 3m 5P 6M",
-      "minor sixth",
-      "m6 -6"
-    ],
-    [
-      "1P 3m 5P 7m 9M",
-      "minor ninth",
-      "m9 -9"
-    ],
-    [
-      "1P 3m 5P 7M 9M",
-      "minor/major ninth",
-      "mM9 mMaj9 -^9"
-    ],
-    [
-      "1P 3m 5P 7m 9M 11P",
-      "minor eleventh",
-      "m11 -11"
-    ],
-    [
-      "1P 3m 5P 7m 9M 13M",
-      "minor thirteenth",
-      "m13 -13"
-    ],
-    [
-      "1P 3m 5d",
-      "diminished",
-      "dim \xB0 o"
-    ],
-    [
-      "1P 3m 5d 7d",
-      "diminished seventh",
-      "dim7 \xB07 o7"
-    ],
-    [
-      "1P 3m 5d 7m",
-      "half-diminished",
-      "m7b5 \xF8 -7b5 h7 h"
-    ],
-    [
-      "1P 3M 5P 7m",
-      "dominant seventh",
-      "7 dom"
-    ],
-    [
-      "1P 3M 5P 7m 9M",
-      "dominant ninth",
-      "9"
-    ],
-    [
-      "1P 3M 5P 7m 9M 13M",
-      "dominant thirteenth",
-      "13"
-    ],
-    [
-      "1P 3M 5P 7m 11A",
-      "lydian dominant seventh",
-      "7#11 7#4"
-    ],
-    [
-      "1P 3M 5P 7m 9m",
-      "dominant flat ninth",
-      "7b9"
-    ],
-    [
-      "1P 3M 5P 7m 9A",
-      "dominant sharp ninth",
-      "7#9"
-    ],
-    [
-      "1P 3M 7m 9m",
-      "altered",
-      "alt7"
-    ],
-    [
-      "1P 4P 5P",
-      "suspended fourth",
-      "sus4 sus"
-    ],
-    [
-      "1P 2M 5P",
-      "suspended second",
-      "sus2"
-    ],
-    [
-      "1P 4P 5P 7m",
-      "suspended fourth seventh",
-      "7sus4 7sus"
-    ],
-    [
-      "1P 5P 7m 9M 11P",
-      "eleventh",
-      "11"
-    ],
-    [
-      "1P 4P 5P 7m 9m",
-      "suspended fourth flat ninth",
-      "b9sus phryg 7b9sus 7b9sus4"
-    ],
-    [
-      "1P 5P",
-      "fifth",
-      "5"
-    ],
-    [
-      "1P 3M 5A",
-      "augmented",
-      "aug + +5 ^#5"
-    ],
-    [
-      "1P 3m 5A",
-      "minor augmented",
-      "m#5 -#5 m+"
-    ],
-    [
-      "1P 3M 5A 7M",
-      "augmented seventh",
-      "maj7#5 maj7+5 +maj7 ^7#5"
-    ],
-    [
-      "1P 3M 5P 7M 9M 11A",
-      "major sharp eleventh (lydian)",
-      "maj9#11 \u03949#11 ^9#11"
-    ],
-    [
-      "1P 2M 4P 5P",
-      "",
-      "sus24 sus4add9"
-    ],
-    [
-      "1P 3M 5A 7M 9M",
-      "",
-      "maj9#5 Maj9#5"
-    ],
-    [
-      "1P 3M 5A 7m",
-      "seventh augmented fifth",
-      "7#5 +7 7+ 7aug aug7"
-    ],
-    [
-      "1P 3M 5A 7m 9A",
-      "",
-      "7#5#9 7#9#5 7alt"
-    ],
-    [
-      "1P 3M 5A 7m 9M",
-      "",
-      "9#5 9+"
-    ],
-    [
-      "1P 3M 5A 7m 9M 11A",
-      "",
-      "9#5#11"
-    ],
-    [
-      "1P 3M 5A 7m 9m",
-      "",
-      "7#5b9 7b9#5"
-    ],
-    [
-      "1P 3M 5A 7m 9m 11A",
-      "",
-      "7#5b9#11"
-    ],
-    [
-      "1P 3M 5A 9A",
-      "",
-      "+add#9"
-    ],
-    [
-      "1P 3M 5A 9M",
-      "",
-      "M#5add9 +add9"
-    ],
-    [
-      "1P 3M 5P 6M 11A",
-      "",
-      "M6#11 M6b5 6#11 6b5"
-    ],
-    [
-      "1P 3M 5P 6M 7M 9M",
-      "",
-      "M7add13"
-    ],
-    [
-      "1P 3M 5P 6M 9M 11A",
-      "",
-      "69#11"
-    ],
-    [
-      "1P 3m 5P 6M 9M",
-      "",
-      "m69 -69"
-    ],
-    [
-      "1P 3M 5P 6m 7m",
-      "",
-      "7b6"
-    ],
-    [
-      "1P 3M 5P 7M 9A 11A",
-      "",
-      "maj7#9#11"
-    ],
-    [
-      "1P 3M 5P 7M 9M 11A 13M",
-      "",
-      "M13#11 maj13#11 M13+4 M13#4"
-    ],
-    [
-      "1P 3M 5P 7M 9m",
-      "",
-      "M7b9"
-    ],
-    [
-      "1P 3M 5P 7m 11A 13m",
-      "",
-      "7#11b13 7b5b13"
-    ],
-    [
-      "1P 3M 5P 7m 13M",
-      "",
-      "7add6 67 7add13"
-    ],
-    [
-      "1P 3M 5P 7m 9A 11A",
-      "",
-      "7#9#11 7b5#9 7#9b5"
-    ],
-    [
-      "1P 3M 5P 7m 9A 11A 13M",
-      "",
-      "13#9#11"
-    ],
-    [
-      "1P 3M 5P 7m 9A 11A 13m",
-      "",
-      "7#9#11b13"
-    ],
-    [
-      "1P 3M 5P 7m 9A 13M",
-      "",
-      "13#9"
-    ],
-    [
-      "1P 3M 5P 7m 9A 13m",
-      "",
-      "7#9b13"
-    ],
-    [
-      "1P 3M 5P 7m 9M 11A",
-      "",
-      "9#11 9+4 9#4"
-    ],
-    [
-      "1P 3M 5P 7m 9M 11A 13M",
-      "",
-      "13#11 13+4 13#4"
-    ],
-    [
-      "1P 3M 5P 7m 9M 11A 13m",
-      "",
-      "9#11b13 9b5b13"
-    ],
-    [
-      "1P 3M 5P 7m 9m 11A",
-      "",
-      "7b9#11 7b5b9 7b9b5"
-    ],
-    [
-      "1P 3M 5P 7m 9m 11A 13M",
-      "",
-      "13b9#11"
-    ],
-    [
-      "1P 3M 5P 7m 9m 11A 13m",
-      "",
-      "7b9b13#11 7b9#11b13 7b5b9b13"
-    ],
-    [
-      "1P 3M 5P 7m 9m 13M",
-      "",
-      "13b9"
-    ],
-    [
-      "1P 3M 5P 7m 9m 13m",
-      "",
-      "7b9b13"
-    ],
-    [
-      "1P 3M 5P 7m 9m 9A",
-      "",
-      "7b9#9"
-    ],
-    [
-      "1P 3M 5P 9M",
-      "",
-      "Madd9 2 add9 add2"
-    ],
-    [
-      "1P 3M 5P 9m",
-      "",
-      "Maddb9"
-    ],
-    [
-      "1P 3M 5d",
-      "",
-      "Mb5"
-    ],
-    [
-      "1P 3M 5d 6M 7m 9M",
-      "",
-      "13b5"
-    ],
-    [
-      "1P 3M 5d 7M",
-      "",
-      "M7b5"
-    ],
-    [
-      "1P 3M 5d 7M 9M",
-      "",
-      "M9b5"
-    ],
-    [
-      "1P 3M 5d 7m",
-      "",
-      "7b5"
-    ],
-    [
-      "1P 3M 5d 7m 9M",
-      "",
-      "9b5"
-    ],
-    [
-      "1P 3M 7m",
-      "",
-      "7no5"
-    ],
-    [
-      "1P 3M 7m 13m",
-      "",
-      "7b13"
-    ],
-    [
-      "1P 3M 7m 9M",
-      "",
-      "9no5"
-    ],
-    [
-      "1P 3M 7m 9M 13M",
-      "",
-      "13no5"
-    ],
-    [
-      "1P 3M 7m 9M 13m",
-      "",
-      "9b13"
-    ],
-    [
-      "1P 3m 4P 5P",
-      "",
-      "madd4"
-    ],
-    [
-      "1P 3m 5P 6m 7M",
-      "",
-      "mMaj7b6"
-    ],
-    [
-      "1P 3m 5P 6m 7M 9M",
-      "",
-      "mMaj9b6"
-    ],
-    [
-      "1P 3m 5P 7m 11P",
-      "",
-      "m7add11 m7add4"
-    ],
-    [
-      "1P 3m 5P 9M",
-      "",
-      "madd9"
-    ],
-    [
-      "1P 3m 5d 6M 7M",
-      "",
-      "o7M7"
-    ],
-    [
-      "1P 3m 5d 7M",
-      "",
-      "oM7"
-    ],
-    [
-      "1P 3m 6m 7M",
-      "",
-      "mb6M7"
-    ],
-    [
-      "1P 3m 6m 7m",
-      "",
-      "m7#5"
-    ],
-    [
-      "1P 3m 6m 7m 9M",
-      "",
-      "m9#5"
-    ],
-    [
-      "1P 3m 5A 7m 9M 11P",
-      "",
-      "m11A"
-    ],
-    [
-      "1P 3m 6m 9m",
-      "",
-      "mb6b9"
-    ],
-    [
-      "1P 2M 3m 5d 7m",
-      "",
-      "m9b5"
-    ],
-    [
-      "1P 4P 5A 7M",
-      "",
-      "M7#5sus4"
-    ],
-    [
-      "1P 4P 5A 7M 9M",
-      "",
-      "M9#5sus4"
-    ],
-    [
-      "1P 4P 5A 7m",
-      "",
-      "7#5sus4"
-    ],
-    [
-      "1P 4P 5P 7M",
-      "",
-      "M7sus4"
-    ],
-    [
-      "1P 4P 5P 7M 9M",
-      "",
-      "M9sus4"
-    ],
-    [
-      "1P 4P 5P 7m 9M",
-      "",
-      "9sus4 9sus"
-    ],
-    [
-      "1P 4P 5P 7m 9M 13M",
-      "",
-      "13sus4 13sus"
-    ],
-    [
-      "1P 4P 5P 7m 9m 13m",
-      "",
-      "7sus4b9b13 7b9b13sus4"
-    ],
-    [
-      "1P 4P 7m 10m",
-      "",
-      "4 quartal"
-    ],
-    [
-      "1P 5P 7m 9m 11P",
-      "",
-      "11b9"
-    ]
-  ];
-  var NoChordType = {
-    ...EmptyPcset,
-    name: "",
-    quality: "Unknown",
-    intervals: [],
-    aliases: []
-  };
-  var dictionary = [];
-  var index = /* @__PURE__ */ Object.create(null);
-  function get2(type) {
-    return index[type] || NoChordType;
-  }
-  function all() {
-    return dictionary.slice();
-  }
-  function add(intervals, aliases, fullName) {
-    const quality = getQuality(intervals);
-    const chord2 = {
-      ...get(intervals),
-      name: fullName || "",
-      quality,
-      intervals,
-      aliases
-    };
-    dictionary.push(chord2);
-    if (chord2.name) index[chord2.name] = chord2;
-    index[chord2.setNum] = chord2;
-    index[chord2.chroma] = chord2;
-    chord2.aliases.forEach((alias) => addAlias(chord2, alias));
-  }
-  function addAlias(chord2, alias) {
-    index[alias] = chord2;
-  }
-  function getQuality(intervals) {
-    const has = (interval2) => intervals.indexOf(interval2) !== -1;
-    return has("5A") ? "Augmented" : has("3M") ? "Major" : has("5d") ? "Diminished" : has("3m") ? "Minor" : "Unknown";
-  }
-  CHORDS.forEach(([ivls, fullName, names3]) => add(ivls.split(" "), names3.split(" "), fullName));
-  dictionary.sort((a, b) => a.setNum - b.setNum);
-
-  // node_modules/@tonaljs/chord-detect/dist/index.mjs
-  var namedSet = (notes2) => {
-    const pcToName = notes2.reduce((record, n) => {
-      const chroma3 = note(n).chroma;
-      if (chroma3 !== void 0) record[chroma3] = record[chroma3] || note(n).name;
-      return record;
-    }, {});
-    return (chroma3) => pcToName[chroma3];
-  };
-  function detect(source, options = {}) {
-    const notes2 = source.map((n) => note(n).pc).filter((x) => x);
-    if (note.length === 0) return [];
-    return findMatches(notes2, 1, options).filter((chord2) => chord2.weight).sort((a, b) => b.weight - a.weight).map((chord2) => chord2.name);
-  }
-  var BITMASK = {
-    anyThirds: 384,
-    perfectFifth: 16,
-    nonPerfectFifths: 40,
-    anySeventh: 3
-  };
-  var testChromaNumber = (bitmask) => (chromaNumber) => Boolean(chromaNumber & bitmask);
-  var hasAnyThird = testChromaNumber(BITMASK.anyThirds);
-  var hasPerfectFifth = testChromaNumber(BITMASK.perfectFifth);
-  var hasAnySeventh = testChromaNumber(BITMASK.anySeventh);
-  var hasNonPerfectFifth = testChromaNumber(BITMASK.nonPerfectFifths);
-  function hasAnyThirdAndPerfectFifthAndAnySeventh(chordType) {
-    const chromaNumber = parseInt(chordType.chroma, 2);
-    return hasAnyThird(chromaNumber) && hasPerfectFifth(chromaNumber) && hasAnySeventh(chromaNumber);
-  }
-  function withPerfectFifth(chroma3) {
-    const chromaNumber = parseInt(chroma3, 2);
-    return hasNonPerfectFifth(chromaNumber) ? chroma3 : (chromaNumber | 16).toString(2);
-  }
-  function findMatches(notes2, weight, options) {
-    const tonic = notes2[0];
-    const tonicChroma = note(tonic).chroma;
-    const noteName = namedSet(notes2);
-    const allModes = modes(notes2, false);
-    const found = [];
-    allModes.forEach((mode, index4) => {
-      const modeWithPerfectFifth = options.assumePerfectFifth && withPerfectFifth(mode);
-      all().filter((chordType) => {
-        if (options.assumePerfectFifth && hasAnyThirdAndPerfectFifthAndAnySeventh(chordType)) return chordType.chroma === modeWithPerfectFifth;
-        return chordType.chroma === mode;
-      }).forEach((chordType) => {
-        const chordName = chordType.aliases[0];
-        const baseNote = noteName(index4);
-        if (index4 !== tonicChroma) found.push({
-          weight: 0.5 * weight,
-          name: `${baseNote}${chordName}/${tonic}`
-        });
-        else found.push({
-          weight: 1 * weight,
-          name: `${baseNote}${chordName}`
-        });
-      });
-    });
-    return found;
-  }
-
-  // node_modules/@tonaljs/interval/dist/index.mjs
-  var IQ = "P m M m M P d P m M m M".split(" ");
-  var add2 = combinator((a, b) => [a[0] + b[0], a[1] + b[1]]);
-  var subtract = combinator((a, b) => [a[0] - b[0], a[1] - b[1]]);
-  function combinator(fn) {
-    return (a, b) => {
-      const coordA = interval(a).coord;
-      const coordB = interval(b).coord;
-      if (coordA && coordB) return coordToInterval(fn(coordA, coordB)).name;
-    };
-  }
-
-  // node_modules/@tonaljs/scale-type/dist/index.mjs
-  var SCALES = [
-    [
-      "1P 2M 3M 5P 6M",
-      "major pentatonic",
-      "pentatonic"
-    ],
-    [
-      "1P 2M 3M 4P 5P 6M 7M",
-      "major",
-      "ionian"
-    ],
-    [
-      "1P 2M 3m 4P 5P 6m 7m",
-      "minor",
-      "aeolian"
-    ],
-    ["1P 2M 3m 3M 5P 6M", "major blues"],
-    [
-      "1P 3m 4P 5d 5P 7m",
-      "minor blues",
-      "blues"
-    ],
-    ["1P 2M 3m 4P 5P 6M 7M", "melodic minor"],
-    ["1P 2M 3m 4P 5P 6m 7M", "harmonic minor"],
-    ["1P 2M 3M 4P 5P 6M 7m 7M", "bebop"],
-    [
-      "1P 2M 3m 4P 5d 6m 6M 7M",
-      "diminished",
-      "whole-half diminished"
-    ],
-    ["1P 2M 3m 4P 5P 6M 7m", "dorian"],
-    ["1P 2M 3M 4A 5P 6M 7M", "lydian"],
-    [
-      "1P 2M 3M 4P 5P 6M 7m",
-      "mixolydian",
-      "dominant"
-    ],
-    ["1P 2m 3m 4P 5P 6m 7m", "phrygian"],
-    ["1P 2m 3m 4P 5d 6m 7m", "locrian"],
-    ["1P 3M 4P 5P 7M", "ionian pentatonic"],
-    [
-      "1P 3M 4P 5P 7m",
-      "mixolydian pentatonic",
-      "indian"
-    ],
-    ["1P 2M 4P 5P 6M", "ritusen"],
-    ["1P 2M 4P 5P 7m", "egyptian"],
-    ["1P 3M 4P 5d 7m", "neapolitan major pentatonic"],
-    ["1P 3m 4P 5P 6m", "vietnamese 1"],
-    ["1P 2m 3m 5P 6m", "pelog"],
-    ["1P 2m 4P 5P 6m", "kumoijoshi"],
-    ["1P 2M 3m 5P 6m", "hirajoshi"],
-    ["1P 2m 4P 5d 7m", "iwato"],
-    ["1P 2m 4P 5P 7m", "in-sen"],
-    [
-      "1P 3M 4A 5P 7M",
-      "lydian pentatonic",
-      "chinese"
-    ],
-    ["1P 3m 4P 6m 7m", "malkos raga"],
-    [
-      "1P 3m 4P 5d 7m",
-      "locrian pentatonic",
-      "minor seven flat five pentatonic"
-    ],
-    [
-      "1P 3m 4P 5P 7m",
-      "minor pentatonic",
-      "vietnamese 2"
-    ],
-    ["1P 3m 4P 5P 6M", "minor six pentatonic"],
-    [
-      "1P 2M 3m 5P 6M",
-      "flat three pentatonic",
-      "kumoi"
-    ],
-    ["1P 2M 3M 5P 6m", "flat six pentatonic"],
-    ["1P 2m 3M 5P 6M", "scriabin"],
-    ["1P 3M 5d 6m 7m", "whole tone pentatonic"],
-    ["1P 3M 4A 5A 7M", "lydian #5p pentatonic"],
-    ["1P 3M 4A 5P 7m", "lydian dominant pentatonic"],
-    ["1P 3m 4P 5P 7M", "minor #7m pentatonic"],
-    ["1P 3m 4d 5d 7m", "super locrian pentatonic"],
-    ["1P 2M 3m 4P 5P 7M", "minor hexatonic"],
-    ["1P 2A 3M 5P 5A 7M", "augmented"],
-    ["1P 2M 4P 5P 6M 7m", "piongio"],
-    ["1P 2m 3M 4A 6M 7m", "prometheus neapolitan"],
-    ["1P 2M 3M 4A 6M 7m", "prometheus"],
-    ["1P 2m 3M 5d 6m 7m", "mystery #1"],
-    ["1P 2m 3M 4P 5A 6M", "six tone symmetric"],
-    [
-      "1P 2M 3M 4A 5A 6A",
-      "whole tone",
-      "messiaen's mode #1"
-    ],
-    ["1P 2m 4P 4A 5P 7M", "messiaen's mode #5"],
-    [
-      "1P 2M 3M 4P 5d 6m 7m",
-      "locrian major",
-      "arabian"
-    ],
-    ["1P 2m 3M 4A 5P 6m 7M", "double harmonic lydian"],
-    [
-      "1P 2m 2A 3M 4A 6m 7m",
-      "altered",
-      "super locrian",
-      "diminished whole tone",
-      "pomeroy"
-    ],
-    [
-      "1P 2M 3m 4P 5d 6m 7m",
-      "locrian #2",
-      "half-diminished",
-      "aeolian b5"
-    ],
-    [
-      "1P 2M 3M 4P 5P 6m 7m",
-      "mixolydian b6",
-      "melodic minor fifth mode",
-      "hindu"
-    ],
-    [
-      "1P 2M 3M 4A 5P 6M 7m",
-      "lydian dominant",
-      "lydian b7",
-      "overtone"
-    ],
-    ["1P 2M 3M 4A 5A 6M 7M", "lydian augmented"],
-    [
-      "1P 2m 3m 4P 5P 6M 7m",
-      "dorian b2",
-      "phrygian #6",
-      "melodic minor second mode"
-    ],
-    [
-      "1P 2m 3m 4d 5d 6m 7d",
-      "ultralocrian",
-      "superlocrian bb7",
-      "superlocrian diminished"
-    ],
-    [
-      "1P 2m 3m 4P 5d 6M 7m",
-      "locrian 6",
-      "locrian natural 6",
-      "locrian sharp 6"
-    ],
-    ["1P 2A 3M 4P 5P 5A 7M", "augmented heptatonic"],
-    [
-      "1P 2M 3m 4A 5P 6M 7m",
-      "dorian #4",
-      "ukrainian dorian",
-      "romanian minor",
-      "altered dorian"
-    ],
-    ["1P 2M 3m 4A 5P 6M 7M", "lydian diminished"],
-    ["1P 2M 3M 4A 5A 7m 7M", "leading whole tone"],
-    ["1P 2M 3M 4A 5P 6m 7m", "lydian minor"],
-    [
-      "1P 2m 3M 4P 5P 6m 7m",
-      "phrygian dominant",
-      "spanish",
-      "phrygian major"
-    ],
-    ["1P 2m 3m 4P 5P 6m 7M", "balinese"],
-    ["1P 2m 3m 4P 5P 6M 7M", "neapolitan major"],
-    ["1P 2M 3M 4P 5P 6m 7M", "harmonic major"],
-    [
-      "1P 2m 3M 4P 5P 6m 7M",
-      "double harmonic major",
-      "gypsy"
-    ],
-    ["1P 2M 3m 4A 5P 6m 7M", "hungarian minor"],
-    ["1P 2A 3M 4A 5P 6M 7m", "hungarian major"],
-    ["1P 2m 3M 4P 5d 6M 7m", "oriental"],
-    ["1P 2m 3m 3M 4A 5P 7m", "flamenco"],
-    ["1P 2m 3m 4A 5P 6m 7M", "todi raga"],
-    ["1P 2m 3M 4P 5d 6m 7M", "persian"],
-    ["1P 2m 3M 5d 6m 7m 7M", "enigmatic"],
-    [
-      "1P 2M 3M 4P 5A 6M 7M",
-      "major augmented",
-      "major #5",
-      "ionian augmented",
-      "ionian #5"
-    ],
-    ["1P 2A 3M 4A 5P 6M 7M", "lydian #9"],
-    ["1P 2m 2M 4P 4A 5P 6m 7M", "messiaen's mode #4"],
-    ["1P 2m 3M 4P 4A 5P 6m 7M", "purvi raga"],
-    ["1P 2m 3m 3M 4P 5P 6m 7m", "spanish heptatonic"],
-    ["1P 2M 3m 3M 4P 5P 6M 7m", "bebop minor"],
-    ["1P 2M 3M 4P 5P 5A 6M 7M", "bebop major"],
-    ["1P 2m 3m 4P 5d 5P 6m 7m", "bebop locrian"],
-    ["1P 2M 3m 4P 5P 6m 7m 7M", "minor bebop"],
-    ["1P 2M 3M 4P 5d 5P 6M 7M", "ichikosucho"],
-    ["1P 2M 3m 4P 5P 6m 6M 7M", "minor six diminished"],
-    [
-      "1P 2m 3m 3M 4A 5P 6M 7m",
-      "half-whole diminished",
-      "dominant diminished",
-      "messiaen's mode #2"
-    ],
-    ["1P 3m 3M 4P 5P 6M 7m 7M", "kafi raga"],
-    ["1P 2M 3M 4P 4A 5A 6A 7M", "messiaen's mode #6"],
-    ["1P 2M 3m 3M 4P 5d 5P 6M 7m", "composite blues"],
-    ["1P 2M 3m 3M 4A 5P 6m 7m 7M", "messiaen's mode #3"],
-    ["1P 2m 2M 3m 4P 4A 5P 6m 6M 7M", "messiaen's mode #7"],
-    ["1P 2m 2M 3m 3M 4P 5d 5P 6m 6M 7m 7M", "chromatic"]
-  ];
-  var NoScaleType = {
-    ...EmptyPcset,
-    intervals: [],
-    aliases: []
-  };
-  var dictionary2 = [];
-  var index2 = /* @__PURE__ */ Object.create(null);
-  function get3(type) {
-    return index2[type] || NoScaleType;
-  }
-  function all2() {
-    return dictionary2.slice();
-  }
-  function add3(intervals, name2, aliases = []) {
-    const scale = {
-      ...get(intervals),
-      name: name2,
-      intervals,
-      aliases
-    };
-    dictionary2.push(scale);
-    index2[scale.name] = scale;
-    index2[scale.setNum] = scale;
-    index2[scale.chroma] = scale;
-    scale.aliases.forEach((alias) => addAlias2(scale, alias));
-    return scale;
-  }
-  function addAlias2(scale, alias) {
-    index2[alias] = scale;
-  }
-  SCALES.forEach(([ivls, name2, ...aliases]) => add3(ivls.split(" "), name2, aliases));
-
-  // node_modules/@tonaljs/chord/dist/index.mjs
-  var NoChord = {
-    empty: true,
-    name: "",
-    symbol: "",
-    root: "",
-    bass: "",
-    rootDegree: 0,
-    type: "",
-    tonic: null,
-    setNum: NaN,
-    quality: "Unknown",
-    chroma: "",
-    normalized: "",
-    aliases: [],
-    notes: [],
-    intervals: []
-  };
-  function tokenize(name2) {
-    const [letter, acc, oct, type] = tokenizeNote(name2);
-    if (letter === "") return tokenizeBass("", name2);
-    else if (letter === "A" && type === "ug") return tokenizeBass("", "aug");
-    else return tokenizeBass(letter + acc, oct + type);
-  }
-  function tokenizeBass(note2, chord2) {
-    const split = chord2.split("/");
-    if (split.length === 1) return [
-      note2,
-      split[0],
-      ""
-    ];
-    const [letter, acc, oct, type] = tokenizeNote(split[1]);
-    if (letter !== "" && oct === "" && type === "") return [
-      note2,
-      split[0],
-      letter + acc
-    ];
-    else return [
-      note2,
-      chord2,
-      ""
-    ];
-  }
-  function get4(src) {
-    if (Array.isArray(src)) return getChord(src[1] || "", src[0], src[2]);
-    else if (src === "") return NoChord;
-    else {
-      const [tonic, type, bass] = tokenize(src);
-      const chord2 = getChord(type, tonic, bass);
-      return chord2.empty ? getChord(src) : chord2;
-    }
-  }
-  function getChord(typeName, optionalTonic, optionalBass) {
-    const type = get2(typeName);
-    const tonic = note(optionalTonic || "");
-    const bass = note(optionalBass || "");
-    if (type.empty || optionalTonic && tonic.empty || optionalBass && bass.empty) return NoChord;
-    const bassInterval = distance(tonic.pc, bass.pc);
-    const bassIndex = type.intervals.indexOf(bassInterval);
-    const hasRoot = bassIndex >= 0;
-    const root = hasRoot ? bass : note("");
-    const rootDegree = bassIndex === -1 ? NaN : bassIndex + 1;
-    const hasBass = bass.pc && bass.pc !== tonic.pc;
-    const intervals = Array.from(type.intervals);
-    if (hasRoot) for (let i = 1; i < rootDegree; i++) {
-      const num = intervals[0][0];
-      const quality = intervals[0][1];
-      const newNum = parseInt(num, 10) + 7;
-      intervals.push(`${newNum}${quality}`);
-      intervals.shift();
-    }
-    else if (hasBass) {
-      const ivl = subtract(distance(tonic.pc, bass.pc), "8P");
-      if (ivl) intervals.unshift(ivl);
-    }
-    const notes2 = tonic.empty ? [] : intervals.map((i) => transpose(tonic.pc, i));
-    typeName = type.aliases.indexOf(typeName) !== -1 ? typeName : type.aliases[0];
-    const symbol = `${tonic.empty ? "" : tonic.pc}${typeName}${hasRoot && rootDegree > 1 ? "/" + root.pc : hasBass ? "/" + bass.pc : ""}`;
-    const name2 = `${optionalTonic ? tonic.pc + " " : ""}${type.name}${hasRoot && rootDegree > 1 ? " over " + root.pc : hasBass ? " over " + bass.pc : ""}`;
-    return {
-      ...type,
-      name: name2,
-      symbol,
-      tonic: tonic.pc,
-      type: type.name,
-      root: root.pc,
-      bass: hasBass ? bass.pc : "",
-      intervals,
-      rootDegree,
-      notes: notes2
-    };
-  }
-  var chord = get4;
-  function transpose2(chordName, interval2) {
-    const [tonic, type, bass] = tokenize(chordName);
-    if (!tonic) return chordName;
-    const tr2 = transpose(bass, interval2);
-    const slash = tr2 ? "/" + tr2 : "";
-    return transpose(tonic, interval2) + type + slash;
-  }
-  function chordScales(name2) {
-    const isChordIncluded = isSupersetOf(get4(name2).chroma);
-    return all2().filter((scale) => isChordIncluded(scale.chroma)).map((scale) => scale.name);
-  }
-  function extended(chordName) {
-    const s = get4(chordName);
-    const isSuperset = isSupersetOf(s.chroma);
-    return all().filter((chord2) => isSuperset(chord2.chroma)).map((chord2) => s.tonic + chord2.aliases[0]);
-  }
-  function reduced(chordName) {
-    const s = get4(chordName);
-    const isSubset = isSubsetOf(s.chroma);
-    return all().filter((chord2) => isSubset(chord2.chroma)).map((chord2) => s.tonic + chord2.aliases[0]);
-  }
-  function notes(chordName, tonic) {
-    const chord2 = get4(chordName);
-    const note2 = tonic || chord2.tonic;
-    if (!note2 || chord2.empty) return [];
-    return chord2.intervals.map((ivl) => transpose(note2, ivl));
-  }
-  function degrees(chordName, tonic) {
-    const chord2 = get4(chordName);
-    const note2 = tonic || tonicOf(chordName) || chord2.tonic;
-    const transpose4 = tonicIntervalsTransposer(chord2.intervals, note2);
-    return (degree) => degree ? transpose4(degree > 0 ? degree - 1 : degree) : "";
-  }
-  function steps(chordName, tonic) {
-    const chord2 = get4(chordName);
-    const note2 = tonic || tonicOf(chordName) || chord2.tonic;
-    return tonicIntervalsTransposer(chord2.intervals, note2);
-  }
-  function tonicOf(chordName) {
-    return Array.isArray(chordName) && chordName.length > 1 ? chordName[0] : void 0;
-  }
-  var chord_default = {
-    getChord,
-    get: get4,
-    detect,
-    chordScales,
-    extended,
-    reduced,
-    tokenize,
-    transpose: transpose2,
-    degrees,
-    steps,
-    notes,
-    chord
-  };
-
-  // node_modules/@tonaljs/duration-value/dist/index.mjs
-  var DATA = [
-    [
-      0.125,
-      "dl",
-      [
-        "large",
-        "duplex longa",
-        "maxima",
-        "octuple",
-        "octuple whole"
-      ]
-    ],
-    [
-      0.25,
-      "l",
-      ["long", "longa"]
-    ],
-    [
-      0.5,
-      "d",
-      [
-        "double whole",
-        "double",
-        "breve"
-      ]
-    ],
-    [
-      1,
-      "w",
-      ["whole", "semibreve"]
-    ],
-    [
-      2,
-      "h",
-      ["half", "minim"]
-    ],
-    [
-      4,
-      "q",
-      ["quarter", "crotchet"]
-    ],
-    [
-      8,
-      "e",
-      ["eighth", "quaver"]
-    ],
-    [
-      16,
-      "s",
-      ["sixteenth", "semiquaver"]
-    ],
-    [
-      32,
-      "t",
-      ["thirty-second", "demisemiquaver"]
-    ],
-    [
-      64,
-      "sf",
-      ["sixty-fourth", "hemidemisemiquaver"]
-    ],
-    [
-      128,
-      "h",
-      ["hundred twenty-eighth"]
-    ],
-    [
-      256,
-      "th",
-      ["two hundred fifty-sixth"]
-    ]
-  ];
-  var VALUES = [];
-  DATA.forEach(([denominator, shorthand, names3]) => add4(denominator, shorthand, names3));
-  function add4(denominator, shorthand, names3) {
-    VALUES.push({
-      empty: false,
-      dots: "",
-      name: "",
-      value: 1 / denominator,
-      fraction: denominator < 1 ? [1 / denominator, 1] : [1, denominator],
-      shorthand,
-      names: names3
-    });
+    if (fcoord.length === 2 && tcoord.length === 2) return coordToInterval([fifths, tcoord[1] - fcoord[1]]).name;
+    const octs = -Math.floor(fifths * 4 / 7);
+    return interval(pitch([
+      fifths,
+      octs,
+      1
+    ])).name;
   }
 
   // node_modules/@tonaljs/note/dist/index.mjs
@@ -19175,15 +17926,17 @@
     descending: () => descending,
     distance: () => distance2,
     enharmonic: () => enharmonic,
+    fold: () => fold,
     freq: () => freq,
     fromFreq: () => fromFreq,
     fromFreqSharps: () => fromFreqSharps,
     fromMidi: () => fromMidi,
     fromMidiSharps: () => fromMidiSharps,
-    get: () => get5,
+    get: () => get,
     midi: () => midi,
     name: () => name,
     names: () => names,
+    nearest: () => nearest,
     octave: () => octave,
     pitchClass: () => pitchClass,
     simplify: () => simplify,
@@ -19193,7 +17946,7 @@
     trBy: () => trBy,
     trFifths: () => trFifths,
     trFrom: () => trFrom,
-    transpose: () => transpose3,
+    transpose: () => transpose2,
     transposeBy: () => transposeBy,
     transposeFifths: () => transposeFifths,
     transposeFrom: () => transposeFrom,
@@ -19209,12 +17962,40 @@
   }
   var SHARPS = "C C# D D# E F F# G G# A A# B".split(" ");
   var FLATS = "C Db D Eb E F Gb G Ab A Bb B".split(" ");
-  function midiToNoteName(midi2, options = {}) {
-    if (isNaN(midi2) || midi2 === -Infinity || midi2 === Infinity) return "";
-    midi2 = Math.round(midi2);
-    const pc = (options.sharps === true ? SHARPS : FLATS)[midi2 % 12];
+  var LETTERS = "FCGDAEB";
+  var SEMITONES = {
+    C: 0,
+    D: 2,
+    E: 4,
+    F: 5,
+    G: 7,
+    A: 9,
+    B: 11
+  };
+  function windowOf(key) {
+    const m = /^\s*(\S+?)(?:\s+(major|minor))?\s*$/i.exec(key);
+    if (!m) return null;
+    const tonic = note(m[1]);
+    if (tonic.empty || tonic.oct !== void 0) return null;
+    const minor = m[2] !== void 0 && m[2].toLowerCase() === "minor";
+    return tonic.coord[0] + (minor ? -5 : -4);
+  }
+  function midiToNoteName(midi3, options = {}) {
+    if (isNaN(midi3) || midi3 === -Infinity || midi3 === Infinity) return "";
+    midi3 = Math.round(midi3);
+    const chroma2 = (midi3 % 12 + 12) % 12;
+    const lo = typeof options.key === "string" ? windowOf(options.key) : null;
+    if (lo !== null) {
+      const fifths = lo + ((7 * chroma2 % 12 - lo) % 12 + 12) % 12;
+      const letter = LETTERS[((fifths + 1) % 7 + 7) % 7];
+      const alt = Math.floor((fifths + 1) / 7);
+      const pc2 = letter + (alt < 0 ? "b".repeat(-alt) : "#".repeat(alt));
+      if (options.pitchClass) return pc2;
+      return pc2 + ((midi3 - SEMITONES[letter] - alt) / 12 - 1);
+    }
+    const pc = (options.sharps === true ? SHARPS : FLATS)[chroma2];
     if (options.pitchClass) return pc;
-    return pc + (Math.floor(midi2 / 12) - 1);
+    return pc + (Math.floor(midi3 / 12) - 1);
   }
 
   // node_modules/@tonaljs/note/dist/index.mjs
@@ -19227,23 +18008,23 @@
     "A",
     "B"
   ];
-  var toName = (n) => n.name;
-  var onlyNotes = (array) => array.map(note).filter((n) => !n.empty);
-  function names(array) {
-    if (array === void 0) return NAMES.slice();
-    else if (!Array.isArray(array)) return [];
-    else return onlyNotes(array).map(toName);
+  var toName = (n2) => n2.name;
+  var onlyNotes = (array2) => (Array.isArray(array2) ? array2 : []).map(note).filter((n2) => !n2.empty);
+  function names(array2) {
+    if (array2 === void 0) return NAMES.slice();
+    else if (!Array.isArray(array2)) return [];
+    else return onlyNotes(array2).map(toName);
   }
-  var get5 = note;
-  var name = (note2) => get5(note2).name;
-  var pitchClass = (note2) => get5(note2).pc;
-  var accidentals = (note2) => get5(note2).acc;
-  var octave = (note2) => get5(note2).oct;
-  var midi = (note2) => get5(note2).midi;
-  var freq = (note2) => get5(note2).freq;
-  var chroma = (note2) => get5(note2).chroma;
-  function fromMidi(midi2) {
-    return midiToNoteName(midi2);
+  var get = note;
+  var name = (note3) => get(note3).name;
+  var pitchClass = (note3) => get(note3).pc;
+  var accidentals = (note3) => get(note3).acc;
+  var octave = (note3) => get(note3).oct;
+  var midi = (note3) => get(note3).midi;
+  var freq = (note3) => get(note3).freq;
+  var chroma = (note3) => get(note3).chroma;
+  function fromMidi(midi3) {
+    return midiToNoteName(midi3);
   }
   function fromFreq(freq2) {
     return midiToNoteName(freqToMidi(freq2));
@@ -19251,44 +18032,110 @@
   function fromFreqSharps(freq2) {
     return midiToNoteName(freqToMidi(freq2), { sharps: true });
   }
-  function fromMidiSharps(midi2) {
-    return midiToNoteName(midi2, { sharps: true });
+  function fromMidiSharps(midi3) {
+    return midiToNoteName(midi3, { sharps: true });
   }
   var distance2 = distance;
-  var transpose3 = transpose;
+  var transpose2 = transpose;
   var tr = transpose;
-  var transposeBy = (interval2) => (note2) => transpose3(note2, interval2);
+  var transposeBy = (interval2) => (note3) => transpose2(note3, interval2);
   var trBy = transposeBy;
-  var transposeFrom = (note2) => (interval2) => transpose3(note2, interval2);
+  var transposeFrom = (note3) => (interval2) => transpose2(note3, interval2);
   var trFrom = transposeFrom;
   function transposeFifths(noteName, fifths) {
-    return transpose3(noteName, [fifths, 0]);
+    return transpose2(noteName, [fifths, 0]);
   }
   var trFifths = transposeFifths;
   function transposeOctaves(noteName, octaves) {
-    return transpose3(noteName, [0, octaves]);
+    return transpose2(noteName, [0, octaves]);
   }
-  var ascending = (a, b) => a.height - b.height;
-  var descending = (a, b) => b.height - a.height;
-  function sortedNames(notes2, comparator) {
-    comparator = comparator || ascending;
-    return onlyNotes(notes2).sort(comparator).map(toName);
+  var octavesInto = (low, high, lowest, highest) => [Math.ceil((low - lowest) / 12), Math.floor((high - highest) / 12)];
+  var fewest = (from, to) => from > 0 ? from : to < 0 ? to : 0;
+  function fold(notes, range2, options) {
+    if (!Array.isArray(notes) || notes.length === 0) return [];
+    if (!Array.isArray(range2) || range2.length !== 2) return [];
+    const [low, high] = range2.map(note);
+    const list = notes.map(note);
+    const hasOctave = (n2) => !n2.empty && n2.oct !== void 0;
+    if (!hasOctave(low) || !hasOctave(high) || low.height > high.height) return [];
+    if (list.some((n2) => n2.empty)) return [];
+    const move = (n2, octaves2) => octaves2 === 0 ? n2.name : transposeOctaves(n2.name, octaves2);
+    const foldNote = (n2) => {
+      const [from2, to2] = octavesInto(low.height, high.height, n2.height, n2.height);
+      if (from2 <= to2) return move(n2, fewest(from2, to2));
+      const below = low.height - (n2.height + 12 * (from2 - 1));
+      const above = n2.height + 12 * from2 - high.height;
+      return move(n2, above <= below ? from2 : from2 - 1);
+    };
+    const foldPitchClass = (n2) => foldNote(note(n2.pc + low.oct));
+    if (options?.each === true) return list.map((n2) => hasOctave(n2) ? foldNote(n2) : foldPitchClass(n2));
+    const heights = list.filter(hasOctave).map((n2) => n2.height);
+    const [from, to] = heights.length ? octavesInto(low.height, high.height, Math.min(...heights), Math.max(...heights)) : [0, 0];
+    const octaves = from <= to ? fewest(from, to) : from;
+    return list.map((n2) => hasOctave(n2) ? move(n2, octaves) : foldPitchClass(n2));
   }
-  function sortedUniqNames(notes2) {
-    return sortedNames(notes2, ascending).filter((n, i, a) => i === 0 || n !== a[i - 1]);
+  var heightOf = (n2) => n2 && typeof n2.height === "number" ? n2.height : NaN;
+  function nearest(noteName, reference, options = {}) {
+    const n2 = note(noteName);
+    const ref = note(reference);
+    const direction = options.direction ?? "nearest";
+    if (n2.empty || ref.empty || ref.oct === void 0) return "";
+    if (![
+      "nearest",
+      "up",
+      "down"
+    ].includes(direction)) return "";
+    let low = -Infinity;
+    let high = Infinity;
+    let octaves = [ref.oct - 2, ref.oct + 2];
+    if (options.range !== void 0) {
+      const range2 = options.range;
+      if (!Array.isArray(range2) || range2.length !== 2) return "";
+      const [l, h] = range2.map(note);
+      if (l.empty || h.empty || l.oct === void 0 || h.oct === void 0) return "";
+      if (l.height > h.height) return "";
+      low = l.height;
+      high = h.height;
+      octaves = [Math.min(ref.oct, l.oct) - 2, Math.max(ref.oct, h.oct) + 2];
+    }
+    const candidates = [];
+    for (let oct = octaves[0]; oct <= octaves[1]; oct++) {
+      const c = note(n2.pc + oct);
+      if (c.height >= low && c.height <= high) candidates.push(c);
+    }
+    const dist = (c) => c.height - ref.height;
+    const above = candidates.filter((c) => dist(c) > 0);
+    const below = candidates.filter((c) => dist(c) < 0);
+    const chosen = direction === "up" && above.length ? above[0] : direction === "down" && below.length ? below[below.length - 1] : candidates.reduce((best, c) => {
+      if (!best) return c;
+      const d = Math.abs(dist(c));
+      const b = Math.abs(dist(best));
+      return d < b || d === b && dist(c) > 0 ? c : best;
+    }, void 0);
+    return chosen ? chosen.name : "";
+  }
+  var ascending = (a, b) => heightOf(a) - heightOf(b) || 0;
+  var descending = (a, b) => heightOf(b) - heightOf(a) || 0;
+  function sortedNames(notes, comparator) {
+    comparator = typeof comparator === "function" ? comparator : ascending;
+    return onlyNotes(notes).sort(comparator).map(toName);
+  }
+  function sortedUniqNames(notes) {
+    return Array.from(new Set(sortedNames(notes, ascending)));
   }
   var simplify = (noteName) => {
-    const note2 = get5(noteName);
-    if (note2.empty) return "";
-    return midiToNoteName(note2.midi || note2.chroma, {
-      sharps: note2.alt > 0,
-      pitchClass: note2.midi === null
+    const note3 = get(noteName);
+    if (note3.empty) return "";
+    const hasOctave = note3.oct !== void 0;
+    return midiToNoteName(hasOctave ? note3.height : note3.chroma, {
+      sharps: note3.alt > 0,
+      pitchClass: !hasOctave
     });
   };
   function enharmonic(noteName, destName) {
-    const src = get5(noteName);
+    const src = get(noteName);
     if (src.empty) return "";
-    const dest = get5(destName || midiToNoteName(src.midi || src.chroma, {
+    const dest = get(destName || midiToNoteName(src.midi || src.chroma, {
       sharps: src.alt < 0,
       pitchClass: true
     }));
@@ -19296,13 +18143,13 @@
     if (src.oct === void 0) return dest.pc;
     const srcChroma = src.chroma - src.alt;
     const destChroma = dest.chroma - dest.alt;
-    const destOctOffset = srcChroma > 11 || destChroma < 0 ? -1 : srcChroma < 0 || destChroma > 11 ? 1 : 0;
-    const destOct = src.oct + destOctOffset;
+    const octavesOver = (chroma2) => Math.floor(chroma2 / 12);
+    const destOct = src.oct - octavesOver(srcChroma) + octavesOver(destChroma);
     return dest.pc + destOct;
   }
   var note_default = {
     names,
-    get: get5,
+    get,
     name,
     pitchClass,
     accidentals,
@@ -19319,7 +18166,7 @@
     fromFreq,
     fromFreqSharps,
     chroma,
-    transpose: transpose3,
+    transpose: transpose2,
     tr,
     transposeBy,
     trBy,
@@ -19329,1657 +18176,1246 @@
     transposeOctaves,
     trFifths,
     simplify,
-    enharmonic
+    enharmonic,
+    fold,
+    nearest
   };
 
-  // node_modules/@tonaljs/roman-numeral/dist/index.mjs
-  var NO_ROMAN_NUMERAL = {
+  // ../../pub/traste/dist/traste.mjs
+  var xhtml = "http://www.w3.org/1999/xhtml";
+  var namespaces = {
+    svg: "http://www.w3.org/2000/svg",
+    xhtml,
+    xlink: "http://www.w3.org/1999/xlink",
+    xml: "http://www.w3.org/XML/1998/namespace",
+    xmlns: "http://www.w3.org/2000/xmlns/"
+  };
+  function namespace(name2) {
+    var prefix = name2 += "", i = prefix.indexOf(":");
+    if (i >= 0 && (prefix = name2.slice(0, i)) !== "xmlns") name2 = name2.slice(i + 1);
+    return namespaces.hasOwnProperty(prefix) ? { space: namespaces[prefix], local: name2 } : name2;
+  }
+  function creatorInherit(name2) {
+    return function() {
+      var document2 = this.ownerDocument, uri = this.namespaceURI;
+      return uri === xhtml && document2.documentElement.namespaceURI === xhtml ? document2.createElement(name2) : document2.createElementNS(uri, name2);
+    };
+  }
+  function creatorFixed(fullname) {
+    return function() {
+      return this.ownerDocument.createElementNS(fullname.space, fullname.local);
+    };
+  }
+  function creator(name2) {
+    var fullname = namespace(name2);
+    return (fullname.local ? creatorFixed : creatorInherit)(fullname);
+  }
+  function none() {
+  }
+  function selector(selector2) {
+    return selector2 == null ? none : function() {
+      return this.querySelector(selector2);
+    };
+  }
+  function selection_select(select2) {
+    if (typeof select2 !== "function") select2 = selector(select2);
+    for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
+      for (var group = groups[j], n2 = group.length, subgroup = subgroups[j] = new Array(n2), node, subnode, i = 0; i < n2; ++i) {
+        if ((node = group[i]) && (subnode = select2.call(node, node.__data__, i, group))) {
+          if ("__data__" in node) subnode.__data__ = node.__data__;
+          subgroup[i] = subnode;
+        }
+      }
+    }
+    return new Selection(subgroups, this._parents);
+  }
+  function array(x) {
+    return x == null ? [] : Array.isArray(x) ? x : Array.from(x);
+  }
+  function empty() {
+    return [];
+  }
+  function selectorAll(selector2) {
+    return selector2 == null ? empty : function() {
+      return this.querySelectorAll(selector2);
+    };
+  }
+  function arrayAll(select2) {
+    return function() {
+      return array(select2.apply(this, arguments));
+    };
+  }
+  function selection_selectAll(select2) {
+    if (typeof select2 === "function") select2 = arrayAll(select2);
+    else select2 = selectorAll(select2);
+    for (var groups = this._groups, m = groups.length, subgroups = [], parents = [], j = 0; j < m; ++j) {
+      for (var group = groups[j], n2 = group.length, node, i = 0; i < n2; ++i) {
+        if (node = group[i]) {
+          subgroups.push(select2.call(node, node.__data__, i, group));
+          parents.push(node);
+        }
+      }
+    }
+    return new Selection(subgroups, parents);
+  }
+  function matcher(selector2) {
+    return function() {
+      return this.matches(selector2);
+    };
+  }
+  function childMatcher(selector2) {
+    return function(node) {
+      return node.matches(selector2);
+    };
+  }
+  var find = Array.prototype.find;
+  function childFind(match) {
+    return function() {
+      return find.call(this.children, match);
+    };
+  }
+  function childFirst() {
+    return this.firstElementChild;
+  }
+  function selection_selectChild(match) {
+    return this.select(match == null ? childFirst : childFind(typeof match === "function" ? match : childMatcher(match)));
+  }
+  var filter = Array.prototype.filter;
+  function children() {
+    return Array.from(this.children);
+  }
+  function childrenFilter(match) {
+    return function() {
+      return filter.call(this.children, match);
+    };
+  }
+  function selection_selectChildren(match) {
+    return this.selectAll(match == null ? children : childrenFilter(typeof match === "function" ? match : childMatcher(match)));
+  }
+  function selection_filter(match) {
+    if (typeof match !== "function") match = matcher(match);
+    for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
+      for (var group = groups[j], n2 = group.length, subgroup = subgroups[j] = [], node, i = 0; i < n2; ++i) {
+        if ((node = group[i]) && match.call(node, node.__data__, i, group)) {
+          subgroup.push(node);
+        }
+      }
+    }
+    return new Selection(subgroups, this._parents);
+  }
+  function sparse(update) {
+    return new Array(update.length);
+  }
+  function selection_enter() {
+    return new Selection(this._enter || this._groups.map(sparse), this._parents);
+  }
+  function EnterNode(parent, datum2) {
+    this.ownerDocument = parent.ownerDocument;
+    this.namespaceURI = parent.namespaceURI;
+    this._next = null;
+    this._parent = parent;
+    this.__data__ = datum2;
+  }
+  EnterNode.prototype = {
+    constructor: EnterNode,
+    appendChild: function(child) {
+      return this._parent.insertBefore(child, this._next);
+    },
+    insertBefore: function(child, next) {
+      return this._parent.insertBefore(child, next);
+    },
+    querySelector: function(selector2) {
+      return this._parent.querySelector(selector2);
+    },
+    querySelectorAll: function(selector2) {
+      return this._parent.querySelectorAll(selector2);
+    }
+  };
+  function constant(x) {
+    return function() {
+      return x;
+    };
+  }
+  function bindIndex(parent, group, enter, update, exit, data) {
+    var i = 0, node, groupLength = group.length, dataLength = data.length;
+    for (; i < dataLength; ++i) {
+      if (node = group[i]) {
+        node.__data__ = data[i];
+        update[i] = node;
+      } else {
+        enter[i] = new EnterNode(parent, data[i]);
+      }
+    }
+    for (; i < groupLength; ++i) {
+      if (node = group[i]) {
+        exit[i] = node;
+      }
+    }
+  }
+  function bindKey(parent, group, enter, update, exit, data, key) {
+    var i, node, nodeByKeyValue = /* @__PURE__ */ new Map(), groupLength = group.length, dataLength = data.length, keyValues = new Array(groupLength), keyValue;
+    for (i = 0; i < groupLength; ++i) {
+      if (node = group[i]) {
+        keyValues[i] = keyValue = key.call(node, node.__data__, i, group) + "";
+        if (nodeByKeyValue.has(keyValue)) {
+          exit[i] = node;
+        } else {
+          nodeByKeyValue.set(keyValue, node);
+        }
+      }
+    }
+    for (i = 0; i < dataLength; ++i) {
+      keyValue = key.call(parent, data[i], i, data) + "";
+      if (node = nodeByKeyValue.get(keyValue)) {
+        update[i] = node;
+        node.__data__ = data[i];
+        nodeByKeyValue.delete(keyValue);
+      } else {
+        enter[i] = new EnterNode(parent, data[i]);
+      }
+    }
+    for (i = 0; i < groupLength; ++i) {
+      if ((node = group[i]) && nodeByKeyValue.get(keyValues[i]) === node) {
+        exit[i] = node;
+      }
+    }
+  }
+  function datum(node) {
+    return node.__data__;
+  }
+  function selection_data(value, key) {
+    if (!arguments.length) return Array.from(this, datum);
+    var bind = key ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
+    if (typeof value !== "function") value = constant(value);
+    for (var m = groups.length, update = new Array(m), enter = new Array(m), exit = new Array(m), j = 0; j < m; ++j) {
+      var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
+      bind(parent, group, enterGroup, updateGroup, exitGroup, data, key);
+      for (var i0 = 0, i1 = 0, previous, next; i0 < dataLength; ++i0) {
+        if (previous = enterGroup[i0]) {
+          if (i0 >= i1) i1 = i0 + 1;
+          while (!(next = updateGroup[i1]) && ++i1 < dataLength) ;
+          previous._next = next || null;
+        }
+      }
+    }
+    update = new Selection(update, parents);
+    update._enter = enter;
+    update._exit = exit;
+    return update;
+  }
+  function arraylike(data) {
+    return typeof data === "object" && "length" in data ? data : Array.from(data);
+  }
+  function selection_exit() {
+    return new Selection(this._exit || this._groups.map(sparse), this._parents);
+  }
+  function selection_join(onenter, onupdate, onexit) {
+    var enter = this.enter(), update = this, exit = this.exit();
+    if (typeof onenter === "function") {
+      enter = onenter(enter);
+      if (enter) enter = enter.selection();
+    } else {
+      enter = enter.append(onenter + "");
+    }
+    if (onupdate != null) {
+      update = onupdate(update);
+      if (update) update = update.selection();
+    }
+    if (onexit == null) exit.remove();
+    else onexit(exit);
+    return enter && update ? enter.merge(update).order() : update;
+  }
+  function selection_merge(context2) {
+    var selection2 = context2.selection ? context2.selection() : context2;
+    for (var groups0 = this._groups, groups1 = selection2._groups, m0 = groups0.length, m1 = groups1.length, m = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m; ++j) {
+      for (var group0 = groups0[j], group1 = groups1[j], n2 = group0.length, merge = merges[j] = new Array(n2), node, i = 0; i < n2; ++i) {
+        if (node = group0[i] || group1[i]) {
+          merge[i] = node;
+        }
+      }
+    }
+    for (; j < m0; ++j) {
+      merges[j] = groups0[j];
+    }
+    return new Selection(merges, this._parents);
+  }
+  function selection_order() {
+    for (var groups = this._groups, j = -1, m = groups.length; ++j < m; ) {
+      for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
+        if (node = group[i]) {
+          if (next && node.compareDocumentPosition(next) ^ 4) next.parentNode.insertBefore(node, next);
+          next = node;
+        }
+      }
+    }
+    return this;
+  }
+  function selection_sort(compare) {
+    if (!compare) compare = ascending2;
+    function compareNode(a, b) {
+      return a && b ? compare(a.__data__, b.__data__) : !a - !b;
+    }
+    for (var groups = this._groups, m = groups.length, sortgroups = new Array(m), j = 0; j < m; ++j) {
+      for (var group = groups[j], n2 = group.length, sortgroup = sortgroups[j] = new Array(n2), node, i = 0; i < n2; ++i) {
+        if (node = group[i]) {
+          sortgroup[i] = node;
+        }
+      }
+      sortgroup.sort(compareNode);
+    }
+    return new Selection(sortgroups, this._parents).order();
+  }
+  function ascending2(a, b) {
+    return a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;
+  }
+  function selection_call() {
+    var callback = arguments[0];
+    arguments[0] = this;
+    callback.apply(null, arguments);
+    return this;
+  }
+  function selection_nodes() {
+    return Array.from(this);
+  }
+  function selection_node() {
+    for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
+      for (var group = groups[j], i = 0, n2 = group.length; i < n2; ++i) {
+        var node = group[i];
+        if (node) return node;
+      }
+    }
+    return null;
+  }
+  function selection_size() {
+    let size = 0;
+    for (const node of this) ++size;
+    return size;
+  }
+  function selection_empty() {
+    return !this.node();
+  }
+  function selection_each(callback) {
+    for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
+      for (var group = groups[j], i = 0, n2 = group.length, node; i < n2; ++i) {
+        if (node = group[i]) callback.call(node, node.__data__, i, group);
+      }
+    }
+    return this;
+  }
+  function attrRemove(name2) {
+    return function() {
+      this.removeAttribute(name2);
+    };
+  }
+  function attrRemoveNS(fullname) {
+    return function() {
+      this.removeAttributeNS(fullname.space, fullname.local);
+    };
+  }
+  function attrConstant(name2, value) {
+    return function() {
+      this.setAttribute(name2, value);
+    };
+  }
+  function attrConstantNS(fullname, value) {
+    return function() {
+      this.setAttributeNS(fullname.space, fullname.local, value);
+    };
+  }
+  function attrFunction(name2, value) {
+    return function() {
+      var v = value.apply(this, arguments);
+      if (v == null) this.removeAttribute(name2);
+      else this.setAttribute(name2, v);
+    };
+  }
+  function attrFunctionNS(fullname, value) {
+    return function() {
+      var v = value.apply(this, arguments);
+      if (v == null) this.removeAttributeNS(fullname.space, fullname.local);
+      else this.setAttributeNS(fullname.space, fullname.local, v);
+    };
+  }
+  function selection_attr(name2, value) {
+    var fullname = namespace(name2);
+    if (arguments.length < 2) {
+      var node = this.node();
+      return fullname.local ? node.getAttributeNS(fullname.space, fullname.local) : node.getAttribute(fullname);
+    }
+    return this.each((value == null ? fullname.local ? attrRemoveNS : attrRemove : typeof value === "function" ? fullname.local ? attrFunctionNS : attrFunction : fullname.local ? attrConstantNS : attrConstant)(fullname, value));
+  }
+  function defaultView(node) {
+    return node.ownerDocument && node.ownerDocument.defaultView || node.document && node || node.defaultView;
+  }
+  function styleRemove(name2) {
+    return function() {
+      this.style.removeProperty(name2);
+    };
+  }
+  function styleConstant(name2, value, priority) {
+    return function() {
+      this.style.setProperty(name2, value, priority);
+    };
+  }
+  function styleFunction(name2, value, priority) {
+    return function() {
+      var v = value.apply(this, arguments);
+      if (v == null) this.style.removeProperty(name2);
+      else this.style.setProperty(name2, v, priority);
+    };
+  }
+  function selection_style(name2, value, priority) {
+    return arguments.length > 1 ? this.each((value == null ? styleRemove : typeof value === "function" ? styleFunction : styleConstant)(name2, value, priority == null ? "" : priority)) : styleValue(this.node(), name2);
+  }
+  function styleValue(node, name2) {
+    return node.style.getPropertyValue(name2) || defaultView(node).getComputedStyle(node, null).getPropertyValue(name2);
+  }
+  function propertyRemove(name2) {
+    return function() {
+      delete this[name2];
+    };
+  }
+  function propertyConstant(name2, value) {
+    return function() {
+      this[name2] = value;
+    };
+  }
+  function propertyFunction(name2, value) {
+    return function() {
+      var v = value.apply(this, arguments);
+      if (v == null) delete this[name2];
+      else this[name2] = v;
+    };
+  }
+  function selection_property(name2, value) {
+    return arguments.length > 1 ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name2, value)) : this.node()[name2];
+  }
+  function classArray(string) {
+    return string.trim().split(/^|\s+/);
+  }
+  function classList(node) {
+    return node.classList || new ClassList(node);
+  }
+  function ClassList(node) {
+    this._node = node;
+    this._names = classArray(node.getAttribute("class") || "");
+  }
+  ClassList.prototype = {
+    add: function(name2) {
+      var i = this._names.indexOf(name2);
+      if (i < 0) {
+        this._names.push(name2);
+        this._node.setAttribute("class", this._names.join(" "));
+      }
+    },
+    remove: function(name2) {
+      var i = this._names.indexOf(name2);
+      if (i >= 0) {
+        this._names.splice(i, 1);
+        this._node.setAttribute("class", this._names.join(" "));
+      }
+    },
+    contains: function(name2) {
+      return this._names.indexOf(name2) >= 0;
+    }
+  };
+  function classedAdd(node, names2) {
+    var list = classList(node), i = -1, n2 = names2.length;
+    while (++i < n2) list.add(names2[i]);
+  }
+  function classedRemove(node, names2) {
+    var list = classList(node), i = -1, n2 = names2.length;
+    while (++i < n2) list.remove(names2[i]);
+  }
+  function classedTrue(names2) {
+    return function() {
+      classedAdd(this, names2);
+    };
+  }
+  function classedFalse(names2) {
+    return function() {
+      classedRemove(this, names2);
+    };
+  }
+  function classedFunction(names2, value) {
+    return function() {
+      (value.apply(this, arguments) ? classedAdd : classedRemove)(this, names2);
+    };
+  }
+  function selection_classed(name2, value) {
+    var names2 = classArray(name2 + "");
+    if (arguments.length < 2) {
+      var list = classList(this.node()), i = -1, n2 = names2.length;
+      while (++i < n2) if (!list.contains(names2[i])) return false;
+      return true;
+    }
+    return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names2, value));
+  }
+  function textRemove() {
+    this.textContent = "";
+  }
+  function textConstant(value) {
+    return function() {
+      this.textContent = value;
+    };
+  }
+  function textFunction(value) {
+    return function() {
+      var v = value.apply(this, arguments);
+      this.textContent = v == null ? "" : v;
+    };
+  }
+  function selection_text(value) {
+    return arguments.length ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value)) : this.node().textContent;
+  }
+  function htmlRemove() {
+    this.innerHTML = "";
+  }
+  function htmlConstant(value) {
+    return function() {
+      this.innerHTML = value;
+    };
+  }
+  function htmlFunction(value) {
+    return function() {
+      var v = value.apply(this, arguments);
+      this.innerHTML = v == null ? "" : v;
+    };
+  }
+  function selection_html(value) {
+    return arguments.length ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value)) : this.node().innerHTML;
+  }
+  function raise() {
+    if (this.nextSibling) this.parentNode.appendChild(this);
+  }
+  function selection_raise() {
+    return this.each(raise);
+  }
+  function lower() {
+    if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
+  }
+  function selection_lower() {
+    return this.each(lower);
+  }
+  function selection_append(name2) {
+    var create = typeof name2 === "function" ? name2 : creator(name2);
+    return this.select(function() {
+      return this.appendChild(create.apply(this, arguments));
+    });
+  }
+  function constantNull() {
+    return null;
+  }
+  function selection_insert(name2, before) {
+    var create = typeof name2 === "function" ? name2 : creator(name2), select2 = before == null ? constantNull : typeof before === "function" ? before : selector(before);
+    return this.select(function() {
+      return this.insertBefore(create.apply(this, arguments), select2.apply(this, arguments) || null);
+    });
+  }
+  function remove() {
+    var parent = this.parentNode;
+    if (parent) parent.removeChild(this);
+  }
+  function selection_remove() {
+    return this.each(remove);
+  }
+  function selection_cloneShallow() {
+    var clone = this.cloneNode(false), parent = this.parentNode;
+    return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
+  }
+  function selection_cloneDeep() {
+    var clone = this.cloneNode(true), parent = this.parentNode;
+    return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
+  }
+  function selection_clone(deep) {
+    return this.select(deep ? selection_cloneDeep : selection_cloneShallow);
+  }
+  function selection_datum(value) {
+    return arguments.length ? this.property("__data__", value) : this.node().__data__;
+  }
+  function contextListener(listener) {
+    return function(event) {
+      listener.call(this, event, this.__data__);
+    };
+  }
+  function parseTypenames(typenames) {
+    return typenames.trim().split(/^|\s+/).map(function(t) {
+      var name2 = "", i = t.indexOf(".");
+      if (i >= 0) name2 = t.slice(i + 1), t = t.slice(0, i);
+      return { type: t, name: name2 };
+    });
+  }
+  function onRemove(typename) {
+    return function() {
+      var on = this.__on;
+      if (!on) return;
+      for (var j = 0, i = -1, m = on.length, o; j < m; ++j) {
+        if (o = on[j], (!typename.type || o.type === typename.type) && o.name === typename.name) {
+          this.removeEventListener(o.type, o.listener, o.options);
+        } else {
+          on[++i] = o;
+        }
+      }
+      if (++i) on.length = i;
+      else delete this.__on;
+    };
+  }
+  function onAdd(typename, value, options) {
+    return function() {
+      var on = this.__on, o, listener = contextListener(value);
+      if (on) for (var j = 0, m = on.length; j < m; ++j) {
+        if ((o = on[j]).type === typename.type && o.name === typename.name) {
+          this.removeEventListener(o.type, o.listener, o.options);
+          this.addEventListener(o.type, o.listener = listener, o.options = options);
+          o.value = value;
+          return;
+        }
+      }
+      this.addEventListener(typename.type, listener, options);
+      o = { type: typename.type, name: typename.name, value, listener, options };
+      if (!on) this.__on = [o];
+      else on.push(o);
+    };
+  }
+  function selection_on(typename, value, options) {
+    var typenames = parseTypenames(typename + ""), i, n2 = typenames.length, t;
+    if (arguments.length < 2) {
+      var on = this.node().__on;
+      if (on) for (var j = 0, m = on.length, o; j < m; ++j) {
+        for (i = 0, o = on[j]; i < n2; ++i) {
+          if ((t = typenames[i]).type === o.type && t.name === o.name) {
+            return o.value;
+          }
+        }
+      }
+      return;
+    }
+    on = value ? onAdd : onRemove;
+    for (i = 0; i < n2; ++i) this.each(on(typenames[i], value, options));
+    return this;
+  }
+  function dispatchEvent(node, type, params) {
+    var window3 = defaultView(node), event = window3.CustomEvent;
+    if (typeof event === "function") {
+      event = new event(type, params);
+    } else {
+      event = window3.document.createEvent("Event");
+      if (params) event.initEvent(type, params.bubbles, params.cancelable), event.detail = params.detail;
+      else event.initEvent(type, false, false);
+    }
+    node.dispatchEvent(event);
+  }
+  function dispatchConstant(type, params) {
+    return function() {
+      return dispatchEvent(this, type, params);
+    };
+  }
+  function dispatchFunction(type, params) {
+    return function() {
+      return dispatchEvent(this, type, params.apply(this, arguments));
+    };
+  }
+  function selection_dispatch(type, params) {
+    return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
+  }
+  function* selection_iterator() {
+    for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
+      for (var group = groups[j], i = 0, n2 = group.length, node; i < n2; ++i) {
+        if (node = group[i]) yield node;
+      }
+    }
+  }
+  var root = [null];
+  function Selection(groups, parents) {
+    this._groups = groups;
+    this._parents = parents;
+  }
+  function selection() {
+    return new Selection([[document.documentElement]], root);
+  }
+  function selection_selection() {
+    return this;
+  }
+  Selection.prototype = selection.prototype = {
+    constructor: Selection,
+    select: selection_select,
+    selectAll: selection_selectAll,
+    selectChild: selection_selectChild,
+    selectChildren: selection_selectChildren,
+    filter: selection_filter,
+    data: selection_data,
+    enter: selection_enter,
+    exit: selection_exit,
+    join: selection_join,
+    merge: selection_merge,
+    selection: selection_selection,
+    order: selection_order,
+    sort: selection_sort,
+    call: selection_call,
+    nodes: selection_nodes,
+    node: selection_node,
+    size: selection_size,
+    empty: selection_empty,
+    each: selection_each,
+    attr: selection_attr,
+    style: selection_style,
+    property: selection_property,
+    classed: selection_classed,
+    text: selection_text,
+    html: selection_html,
+    raise: selection_raise,
+    lower: selection_lower,
+    append: selection_append,
+    insert: selection_insert,
+    remove: selection_remove,
+    clone: selection_clone,
+    datum: selection_datum,
+    on: selection_on,
+    dispatch: selection_dispatch,
+    [Symbol.iterator]: selection_iterator
+  };
+  function select(selector2) {
+    return typeof selector2 === "string" ? new Selection([[document.querySelector(selector2)]], [document.documentElement]) : new Selection([[selector2]], root);
+  }
+  var nextId = 0;
+  function local() {
+    return new Local();
+  }
+  function Local() {
+    this._ = "@" + (++nextId).toString(36);
+  }
+  Local.prototype = local.prototype = {
+    constructor: Local,
+    get: function(node) {
+      var id = this._;
+      while (!(id in node)) if (!(node = node.parentNode)) return;
+      return node[id];
+    },
+    set: function(node, value) {
+      return node[this._] = value;
+    },
+    remove: function(node) {
+      return this._ in node && delete node[this._];
+    },
+    toString: function() {
+      return this._;
+    }
+  };
+  var e = /* @__PURE__ */ new Map([["A", "A"], ["G##", "A"], ["Gx", "A"], ["Bbb", "A"], ["A#", "Bb"], ["Bb", "Bb"], ["Cbb", "Bb"], ["B", "B"], ["A##", "B"], ["Ax", "B"], ["Cb", "B"], ["C", "C"], ["B#", "C"], ["Dbb", "C"], ["C#", "Db"], ["B##", "Db"], ["Bx", "Db"], ["Db", "Db"], ["D", "D"], ["C##", "D"], ["Cx", "D"], ["Ebb", "D"], ["D#", "Eb"], ["Eb", "Eb"], ["Fbb", "Eb"], ["E", "E"], ["D##", "E"], ["Dx", "E"], ["Fb", "E"], ["F", "F"], ["E#", "F"], ["Gbb", "F"], ["F#", "Gb"], ["E##", "Gb"], ["Ex", "Gb"], ["Gb", "Gb"], ["G", "G"], ["F##", "G"], ["Fx", "G"], ["Abb", "G"], ["G#", "Ab"], ["Ab", "Ab"]]);
+  var n = /* @__PURE__ */ new Map([["A", "#8dd3c7"], ["Bb", "#cae9be"], ["B", "#ffffb3"], ["C", "#bebada"], ["Db", "#e49ea5"], ["D", "#fb8072"], ["Eb", "#cc9ba2"], ["E", "#80b1d3"], ["F", "#fdb462"], ["Gb", "#dbca65"], ["G", "#b3de69"], ["Ab", "#a5d89a"]]);
+  function r(b) {
+    if (!e.has(b)) {
+      console.error(`Note name ${b} not recognized.`);
+      return;
+    }
+    return n.get(e.get(b));
+  }
+  function isNamedPitch2(src) {
+    return src !== null && typeof src === "object" && "name" in src && typeof src.name === "string" ? true : false;
+  }
+  function isPitch2(pitch3) {
+    return pitch3 !== null && typeof pitch3 === "object" && "step" in pitch3 && typeof pitch3.step === "number" && "alt" in pitch3 && typeof pitch3.alt === "number" && !isNaN(pitch3.step) && !isNaN(pitch3.alt) ? true : false;
+  }
+  var FIFTHS2 = [
+    0,
+    2,
+    4,
+    -1,
+    1,
+    3,
+    5
+  ];
+  var STEPS_TO_OCTS2 = FIFTHS2.map((fifths) => Math.floor(fifths * 7 / 12));
+  function coordinates2(pitch3) {
+    const { step, alt, oct, dir = 1 } = pitch3;
+    const f = FIFTHS2[step] + 7 * alt;
+    if (oct === void 0) return [dir * f];
+    const o = oct - STEPS_TO_OCTS2[step] - 4 * alt;
+    return [dir * f, dir * o];
+  }
+  var fillStr3 = (s, n2) => Array(Math.abs(n2) + 1).join(s);
+  var NoNote2 = Object.freeze({
     empty: true,
     name: "",
-    chordType: ""
-  };
-  var cache4 = /* @__PURE__ */ new Map();
-  function get6(src) {
-    return typeof src === "string" ? cached2(src) : typeof src === "number" ? get6(NAMES2[src] || "") : isPitch(src) ? fromPitch(src) : isNamedPitch(src) ? get6(src.name) : NO_ROMAN_NUMERAL;
-  }
-  function cached2(src) {
-    let value = cache4.get(src);
-    if (!value) {
-      value = parse3(src);
-      if (!value.empty) cache4.set(src, value);
-    }
+    letter: "",
+    acc: "",
+    pc: "",
+    step: NaN,
+    alt: NaN,
+    chroma: NaN,
+    height: NaN,
+    coord: [],
+    midi: null,
+    freq: null
+  });
+  var cache3 = /* @__PURE__ */ new Map();
+  var stepToLetter2 = (step) => "CDEFGAB".charAt(step);
+  var altToAcc2 = (alt) => alt < 0 ? fillStr3("b", -alt) : fillStr3("#", alt);
+  var accToAlt2 = (acc) => acc[0] === "b" ? -acc.length : acc.length;
+  function note2(src) {
+    const stringSrc = JSON.stringify(src);
+    const cached2 = cache3.get(stringSrc);
+    if (cached2) return cached2;
+    const value = typeof src === "string" ? parse3(src) : isPitch2(src) ? note2(pitchName3(src)) : isNamedPitch2(src) ? note2(src.name) : NoNote2;
+    if (!value.empty) cache3.set(stringSrc, value);
     return value;
   }
-  function fromPitch(pitch2) {
-    return get6(altToAcc(pitch2.alt) + NAMES2[pitch2.step]);
-  }
-  var REGEX4 = /^(#{1,}|b{1,}|x{1,}|)(IV|I{1,3}|VI{0,2}|iv|i{1,3}|vi{0,2})([^IViv]*)$/;
-  function tokenize2(str) {
-    return REGEX4.exec(str) || [
+  var REGEX3 = /^([a-gA-G]?)(#{1,}|b{1,}|x{1,}|)(-?\d+|)\s*(.*)$/;
+  function tokenizeNote2(str) {
+    const m = REGEX3.exec(str);
+    return m ? [
+      m[1].toUpperCase(),
+      m[2].replace(/x/g, "##"),
+      m[3],
+      m[4]
+    ] : [
       "",
       "",
       "",
       ""
     ];
   }
-  var ROMANS = "I II III IV V VI VII";
-  var NAMES2 = ROMANS.split(" ");
-  var NAMES_MINOR = ROMANS.toLowerCase().split(" ");
-  function parse3(src) {
-    const [name2, acc, roman, chordType] = tokenize2(src);
-    if (!roman) return NO_ROMAN_NUMERAL;
-    const upperRoman = roman.toUpperCase();
-    const step = NAMES2.indexOf(upperRoman);
-    const alt = accToAlt(acc);
-    const dir = 1;
-    return {
-      empty: false,
-      name: name2,
-      roman,
-      interval: interval({
-        step,
-        alt,
-        dir
-      }).name,
-      acc,
-      chordType,
-      alt,
-      step,
-      major: roman === upperRoman,
-      oct: 0,
-      dir
-    };
-  }
-
-  // node_modules/@tonaljs/key/dist/index.mjs
-  var Empty = Object.freeze([]);
-  var NoKey = {
-    type: "major",
-    tonic: "",
-    alteration: 0,
-    keySignature: ""
-  };
-  var NoKeyScale = {
-    tonic: "",
-    grades: Empty,
-    intervals: Empty,
-    scale: Empty,
-    triads: Empty,
-    chords: Empty,
-    chordsHarmonicFunction: Empty,
-    chordScales: Empty,
-    secondaryDominants: Empty,
-    secondaryDominantSupertonics: Empty,
-    substituteDominantsMinorRelative: Empty,
-    substituteDominants: Empty,
-    substituteDominantSupertonics: Empty,
-    secondaryDominantsMinorRelative: Empty
-  };
-  var NoMajorKey = {
-    ...NoKey,
-    ...NoKeyScale,
-    type: "major",
-    minorRelative: "",
-    scale: Empty,
-    substituteDominants: Empty,
-    secondaryDominantSupertonics: Empty,
-    substituteDominantsMinorRelative: Empty
-  };
-  var NoMinorKey = {
-    ...NoKey,
-    type: "minor",
-    relativeMajor: "",
-    natural: NoKeyScale,
-    harmonic: NoKeyScale,
-    melodic: NoKeyScale
-  };
-  var mapScaleToType = (scale, list, sep = "") => list.map((type, i) => `${scale[i]}${sep}${type}`);
-  function keyScale(grades, triads3, chordTypes, harmonicFunctions, chordScales2) {
-    return (tonic) => {
-      const intervals = grades.map((gr) => get6(gr).interval || "");
-      const scale = intervals.map((interval2) => transpose3(tonic, interval2));
-      const chords2 = mapScaleToType(scale, chordTypes);
-      const secondaryDominants = scale.map((note2) => transpose3(note2, "5P")).map((note2) => scale.includes(note2) && !chords2.includes(note2 + "7") ? note2 + "7" : "");
-      const secondaryDominantSupertonics = supertonics(secondaryDominants, triads3);
-      const substituteDominants = secondaryDominants.map((chord2) => {
-        if (!chord2) return "";
-        return transpose3(chord2.slice(0, -1), "5d") + "7";
-      });
-      const substituteDominantSupertonics = supertonics(substituteDominants, triads3);
-      return {
-        tonic,
-        grades,
-        intervals,
-        scale,
-        triads: mapScaleToType(scale, triads3),
-        chords: chords2,
-        chordsHarmonicFunction: harmonicFunctions.slice(),
-        chordScales: mapScaleToType(scale, chordScales2, " "),
-        secondaryDominants,
-        secondaryDominantSupertonics,
-        substituteDominants,
-        substituteDominantSupertonics,
-        secondaryDominantsMinorRelative: secondaryDominantSupertonics,
-        substituteDominantsMinorRelative: substituteDominantSupertonics
-      };
-    };
-  }
-  var supertonics = (dominants, targetTriads) => {
-    return dominants.map((chord2, index4) => {
-      if (!chord2) return "";
-      const minorRoot = transpose3(chord2.slice(0, -1), "5P");
-      return targetTriads[index4].endsWith("m") ? minorRoot + "m7" : minorRoot + "m7b5";
-    });
-  };
-  var MajorScale = keyScale("I II III IV V VI VII".split(" "), " m m   m dim".split(" "), "maj7 m7 m7 maj7 7 m7 m7b5".split(" "), "T SD T SD D T D".split(" "), "major,dorian,phrygian,lydian,mixolydian,minor,locrian".split(","));
-  var NaturalScale = keyScale("I II bIII IV V bVI bVII".split(" "), "m dim  m m  ".split(" "), "m7 m7b5 maj7 m7 m7 maj7 7".split(" "), "T SD T SD D SD SD".split(" "), "minor,locrian,major,dorian,phrygian,lydian,mixolydian".split(","));
-  var HarmonicScale = keyScale("I II bIII IV V bVI VII".split(" "), "m dim aug m   dim".split(" "), "mMaj7 m7b5 +maj7 m7 7 maj7 o7".split(" "), "T SD T SD D SD D".split(" "), "harmonic minor,locrian 6,major augmented,lydian diminished,phrygian dominant,lydian #9,ultralocrian".split(","));
-  var MelodicScale = keyScale("I II bIII IV V VI VII".split(" "), "m m aug   dim dim".split(" "), "m6 m7 +maj7 7 7 m7b5 m7b5".split(" "), "T SD T SD D  ".split(" "), "melodic minor,dorian b2,lydian augmented,lydian dominant,mixolydian b6,locrian #2,altered".split(","));
-
-  // node_modules/@tonaljs/mode/dist/index.mjs
-  var MODES = [
-    [
-      0,
-      2773,
-      0,
-      "ionian",
-      "",
-      "Maj7",
-      "major"
-    ],
-    [
-      1,
-      2902,
-      2,
-      "dorian",
-      "m",
-      "m7"
-    ],
-    [
-      2,
-      3418,
-      4,
-      "phrygian",
-      "m",
-      "m7"
-    ],
-    [
-      3,
-      2741,
-      -1,
-      "lydian",
-      "",
-      "Maj7"
-    ],
-    [
-      4,
-      2774,
-      1,
-      "mixolydian",
-      "",
-      "7"
-    ],
-    [
-      5,
-      2906,
-      3,
-      "aeolian",
-      "m",
-      "m7",
-      "minor"
-    ],
-    [
-      6,
-      3434,
-      5,
-      "locrian",
-      "dim",
-      "m7b5"
-    ]
+  var mod2 = (n2, m) => (n2 % m + m) % m;
+  var SEMI2 = [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
   ];
-  var NoMode = {
-    ...EmptyPcset,
-    name: "",
-    alt: 0,
-    modeNum: NaN,
-    triad: "",
-    seventh: "",
-    aliases: []
-  };
-  var modes2 = MODES.map(toMode);
-  var index3 = /* @__PURE__ */ Object.create(null);
-  modes2.forEach((mode) => {
-    index3[mode.name] = mode;
-    mode.aliases.forEach((alias) => {
-      index3[alias] = mode;
+  function parse3(noteName) {
+    const tokens = tokenizeNote2(noteName);
+    if (tokens[0] === "" || tokens[3] !== "") return NoNote2;
+    const letter = tokens[0];
+    const acc = tokens[1];
+    const octStr = tokens[2];
+    const step = (letter.charCodeAt(0) + 3) % 7;
+    const alt = accToAlt2(acc);
+    const oct = octStr.length ? Number(octStr) || 0 : void 0;
+    const coord = coordinates2({
+      step,
+      alt,
+      oct
     });
-  });
-  function get7(name2) {
-    return typeof name2 === "string" ? index3[name2.toLowerCase()] || NoMode : name2 && name2.name ? get7(name2.name) : NoMode;
-  }
-  function toMode(mode) {
-    const [modeNum, setNum, alt, name2, triad, seventh, alias] = mode;
-    const aliases = alias ? [alias] : [];
-    const chroma3 = Number(setNum).toString(2);
+    const name2 = pitchName3({
+      step,
+      alt,
+      oct
+    });
+    const pc = letter + acc;
+    const chroma2 = (SEMI2[step] + alt + 120) % 12;
+    const height = oct === void 0 ? mod2(SEMI2[step] + alt, 12) - 1188 : SEMI2[step] + alt + 12 * (oct + 1);
+    const midi22 = height >= 0 && height <= 127 ? height : null;
     return {
       empty: false,
-      intervals: get3(name2).intervals,
-      modeNum,
-      chroma: chroma3,
-      normalized: chroma3,
-      name: name2,
-      setNum,
+      acc,
       alt,
-      triad,
-      seventh,
-      aliases
+      chroma: chroma2,
+      coord,
+      freq: oct === void 0 ? null : Math.pow(2, (height - 69) / 12) * 440,
+      height,
+      letter,
+      midi: midi22,
+      name: name2,
+      oct,
+      pc,
+      step
     };
   }
-  function chords(chords2) {
-    return (modeName, tonic) => {
-      const mode = get7(modeName);
-      if (mode.empty) return [];
-      const triads3 = rotate(mode.modeNum, chords2);
-      const tonics = mode.intervals.map((i) => transpose(tonic, i));
-      return triads3.map((triad, i) => tonics[i] + triad);
-    };
+  function pitchName3(props) {
+    const { step, alt, oct } = props;
+    const letter = stepToLetter2(step);
+    if (!letter) return "";
+    const pc = letter + altToAcc2(alt);
+    return oct || oct === 0 ? pc + oct : pc;
   }
-  var triads = chords(MODES.map((x) => x[4]));
-  var seventhChords = chords(MODES.map((x) => x[5]));
-
-  // node_modules/@tonaljs/voice-leading/dist/index.mjs
-  var topNoteDiff = (voicings, lastVoicing) => {
-    if (!lastVoicing || !lastVoicing.length) return voicings[0];
-    const topNoteMidi = (voicing) => note_default.midi(voicing[voicing.length - 1]) || 0;
-    const diff = (voicing) => Math.abs(topNoteMidi(lastVoicing) - topNoteMidi(voicing));
-    return voicings.sort((a, b) => diff(a) - diff(b))[0];
-  };
-  var voice_leading_default = { topNoteDiff };
-
-  // node_modules/@tonaljs/voicing-dictionary/dist/index.mjs
-  var triads2 = {
-    M: [
-      "1P 3M 5P",
-      "3M 5P 8P",
-      "5P 8P 10M"
-    ],
-    m: [
-      "1P 3m 5P",
-      "3m 5P 8P",
-      "5P 8P 10m"
-    ],
-    o: [
-      "1P 3m 5d",
-      "3m 5d 8P",
-      "5d 8P 10m"
-    ],
-    aug: [
-      "1P 3M 5A",
-      "3M 5A 8P",
-      "5A 8P 10M"
-    ]
-  };
-  var lefthand = {
-    m7: ["3m 5P 7m 9M", "7m 9M 10m 12P"],
-    "7": ["3M 6M 7m 9M", "7m 9M 10M 13M"],
-    "^7": ["3M 5P 7M 9M", "7M 9M 10M 12P"],
-    "69": ["3M 5P 6A 9M"],
-    m7b5: ["3m 5d 7m 8P", "7m 8P 10m 12d"],
-    "7b9": ["3M 6m 7m 9m", "7m 9m 10M 13m"],
-    "7b13": ["3M 6m 7m 9m", "7m 9m 10M 13m"],
-    o7: ["1P 3m 5d 6M", "5d 6M 8P 10m"],
-    "7#11": ["7m 9M 11A 13A"],
-    "7#9": ["3M 7m 9A"],
-    mM7: ["3m 5P 7M 9M", "7M 9M 10m 12P"],
-    m6: ["3m 5P 6M 9M", "6M 9M 10m 12P"]
-  };
-  var all3 = {
-    ...triads2,
-    ...lefthand
-  };
-  var defaultDictionary = lefthand;
-  function lookup(symbol, dictionary3 = defaultDictionary) {
-    if (dictionary3[symbol]) return dictionary3[symbol];
-    const { aliases } = chord_default.get("C" + symbol);
-    const match = Object.keys(dictionary3).find((_symbol) => aliases.includes(_symbol)) || "";
-    if (match !== void 0) return dictionary3[match];
+  var L22 = Math.log(2);
+  var L4402 = Math.log(440);
+  var SHARPS2 = "C C# D D# E F F# G G# A A# B".split(" ");
+  var FLATS2 = "C Db D Eb E F Gb G Ab A Bb B".split(" ");
+  function midiToNoteName2(midi22, options = {}) {
+    if (isNaN(midi22) || midi22 === -Infinity || midi22 === Infinity) return "";
+    midi22 = Math.round(midi22);
+    const pc = (options.sharps === true ? SHARPS2 : FLATS2)[(midi22 % 12 + 12) % 12];
+    if (options.pitchClass) return pc;
+    return pc + (Math.floor(midi22 / 12) - 1);
   }
-  var voicing_dictionary_default = {
-    lookup,
-    lefthand,
-    triads: triads2,
-    all: all3,
-    defaultDictionary
-  };
-
-  // node_modules/@tonaljs/voicing/dist/index.mjs
-  var defaultDictionary2 = voicing_dictionary_default.all;
-  var defaultVoiceLeading = voice_leading_default.topNoteDiff;
-
-  // node_modules/@tonaljs/core/dist/index.mjs
-  function deprecate(original, alternative, fn) {
-    return function(...args) {
-      console.warn(`${original} is deprecated. Use ${alternative}.`);
-      return fn.apply(this, args);
-    };
+  var FIFTHS22 = [
+    0,
+    2,
+    4,
+    -1,
+    1,
+    3,
+    5
+  ];
+  var STEPS_TO_OCTS22 = FIFTHS22.map((fifths) => Math.floor(fifths * 7 / 12));
+  var NoInterval2 = Object.freeze({
+    empty: true,
+    name: "",
+    num: NaN,
+    q: "",
+    type: "",
+    step: NaN,
+    alt: NaN,
+    dir: NaN,
+    simple: NaN,
+    semitones: NaN,
+    chroma: NaN,
+    coord: [],
+    oct: NaN
+  });
+  var get2 = note2;
+  var midi2 = (note22) => get2(note22).midi;
+  function enharmonic2(noteName, destName) {
+    const src = get2(noteName);
+    if (src.empty) return "";
+    const dest = get2(destName || midiToNoteName2(src.midi || src.chroma, {
+      sharps: src.alt < 0,
+      pitchClass: true
+    }));
+    if (dest.empty || dest.chroma !== src.chroma) return "";
+    if (src.oct === void 0) return dest.pc;
+    const srcChroma = src.chroma - src.alt;
+    const destChroma = dest.chroma - dest.alt;
+    const destOctOffset = srcChroma > 11 || destChroma < 0 ? -1 : srcChroma < 0 || destChroma > 11 ? 1 : 0;
+    const destOct = src.oct + destOctOffset;
+    return dest.pc + destOct;
   }
-  var isNamed = deprecate("isNamed", "isNamedPitch", isNamedPitch);
-
-  // ../../pub/traste/dist/traste.js
-  var traste = (() => {
-    var __defProp2 = Object.defineProperty;
-    var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
-    var __getOwnPropNames2 = Object.getOwnPropertyNames;
-    var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all4) => {
-      for (var name2 in all4)
-        __defProp2(target, name2, { get: all4[name2], enumerable: true });
-    };
-    var __copyProps2 = (to, from, except, desc) => {
-      if (from && typeof from === "object" || typeof from === "function") {
-        for (let key of __getOwnPropNames2(from))
-          if (!__hasOwnProp2.call(to, key) && key !== except)
-            __defProp2(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc2(from, key)) || desc.enumerable });
-      }
-      return to;
-    };
-    var __toCommonJS = (mod22) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod22);
-    var index_exports = {};
-    __export2(index_exports, {
-      Fretboard: () => Fretboard2,
-      bass: () => bass,
-      guitar: () => guitar,
-      noteAtPosition: () => noteAtPosition,
-      noteIndex: () => noteIndex,
-      noteLabel: () => noteLabel,
-      ukulele: () => ukulele2,
-      validateInstrument: () => validateInstrument
-    });
-    var xhtml = "http://www.w3.org/1999/xhtml";
-    var namespaces = {
-      svg: "http://www.w3.org/2000/svg",
-      xhtml,
-      xlink: "http://www.w3.org/1999/xlink",
-      xml: "http://www.w3.org/XML/1998/namespace",
-      xmlns: "http://www.w3.org/2000/xmlns/"
-    };
-    function namespace(name2) {
-      var prefix = name2 += "", i = prefix.indexOf(":");
-      if (i >= 0 && (prefix = name2.slice(0, i)) !== "xmlns") name2 = name2.slice(i + 1);
-      return namespaces.hasOwnProperty(prefix) ? { space: namespaces[prefix], local: name2 } : name2;
+  var chromatic_scale = ["A", "A#", "B", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#"];
+  function normalizedPitchClass(name2) {
+    const note22 = get2(name2);
+    if (!note22.letter) return null;
+    if (chromatic_scale.includes(note22.pc)) return note22.pc;
+    const alternative = enharmonic2(note22.pc);
+    return chromatic_scale.includes(alternative) ? alternative : null;
+  }
+  function noteAtPosition(root_index, position, notes) {
+    if (!Number.isInteger(root_index) || !Number.isInteger(position)) {
+      throw new RangeError("Note indexes and fret positions must be integers.");
     }
-    function creatorInherit(name2) {
-      return function() {
-        var document2 = this.ownerDocument, uri = this.namespaceURI;
-        return uri === xhtml && document2.documentElement.namespaceURI === xhtml ? document2.createElement(name2) : document2.createElementNS(uri, name2);
-      };
-    }
-    function creatorFixed(fullname) {
-      return function() {
-        return this.ownerDocument.createElementNS(fullname.space, fullname.local);
-      };
-    }
-    function creator(name2) {
-      var fullname = namespace(name2);
-      return (fullname.local ? creatorFixed : creatorInherit)(fullname);
-    }
-    function none() {
-    }
-    function selector(selector2) {
-      return selector2 == null ? none : function() {
-        return this.querySelector(selector2);
-      };
-    }
-    function selection_select(select2) {
-      if (typeof select2 !== "function") select2 = selector(select2);
-      for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
-        for (var group = groups[j], n2 = group.length, subgroup = subgroups[j] = new Array(n2), node, subnode, i = 0; i < n2; ++i) {
-          if ((node = group[i]) && (subnode = select2.call(node, node.__data__, i, group))) {
-            if ("__data__" in node) subnode.__data__ = node.__data__;
-            subgroup[i] = subnode;
-          }
-        }
-      }
-      return new Selection(subgroups, this._parents);
-    }
-    function array(x) {
-      return x == null ? [] : Array.isArray(x) ? x : Array.from(x);
-    }
-    function empty() {
-      return [];
-    }
-    function selectorAll(selector2) {
-      return selector2 == null ? empty : function() {
-        return this.querySelectorAll(selector2);
-      };
-    }
-    function arrayAll(select2) {
-      return function() {
-        return array(select2.apply(this, arguments));
-      };
-    }
-    function selection_selectAll(select2) {
-      if (typeof select2 === "function") select2 = arrayAll(select2);
-      else select2 = selectorAll(select2);
-      for (var groups = this._groups, m = groups.length, subgroups = [], parents = [], j = 0; j < m; ++j) {
-        for (var group = groups[j], n2 = group.length, node, i = 0; i < n2; ++i) {
-          if (node = group[i]) {
-            subgroups.push(select2.call(node, node.__data__, i, group));
-            parents.push(node);
-          }
-        }
-      }
-      return new Selection(subgroups, parents);
-    }
-    function matcher(selector2) {
-      return function() {
-        return this.matches(selector2);
-      };
-    }
-    function childMatcher(selector2) {
-      return function(node) {
-        return node.matches(selector2);
-      };
-    }
-    var find = Array.prototype.find;
-    function childFind(match) {
-      return function() {
-        return find.call(this.children, match);
-      };
-    }
-    function childFirst() {
-      return this.firstElementChild;
-    }
-    function selection_selectChild(match) {
-      return this.select(match == null ? childFirst : childFind(typeof match === "function" ? match : childMatcher(match)));
-    }
-    var filter = Array.prototype.filter;
-    function children() {
-      return Array.from(this.children);
-    }
-    function childrenFilter(match) {
-      return function() {
-        return filter.call(this.children, match);
-      };
-    }
-    function selection_selectChildren(match) {
-      return this.selectAll(match == null ? children : childrenFilter(typeof match === "function" ? match : childMatcher(match)));
-    }
-    function selection_filter(match) {
-      if (typeof match !== "function") match = matcher(match);
-      for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
-        for (var group = groups[j], n2 = group.length, subgroup = subgroups[j] = [], node, i = 0; i < n2; ++i) {
-          if ((node = group[i]) && match.call(node, node.__data__, i, group)) {
-            subgroup.push(node);
-          }
-        }
-      }
-      return new Selection(subgroups, this._parents);
-    }
-    function sparse(update) {
-      return new Array(update.length);
-    }
-    function selection_enter() {
-      return new Selection(this._enter || this._groups.map(sparse), this._parents);
-    }
-    function EnterNode(parent, datum2) {
-      this.ownerDocument = parent.ownerDocument;
-      this.namespaceURI = parent.namespaceURI;
-      this._next = null;
-      this._parent = parent;
-      this.__data__ = datum2;
-    }
-    EnterNode.prototype = {
-      constructor: EnterNode,
-      appendChild: function(child) {
-        return this._parent.insertBefore(child, this._next);
-      },
-      insertBefore: function(child, next) {
-        return this._parent.insertBefore(child, next);
-      },
-      querySelector: function(selector2) {
-        return this._parent.querySelector(selector2);
-      },
-      querySelectorAll: function(selector2) {
-        return this._parent.querySelectorAll(selector2);
-      }
-    };
-    function constant(x) {
-      return function() {
-        return x;
-      };
-    }
-    function bindIndex(parent, group, enter, update, exit, data) {
-      var i = 0, node, groupLength = group.length, dataLength = data.length;
-      for (; i < dataLength; ++i) {
-        if (node = group[i]) {
-          node.__data__ = data[i];
-          update[i] = node;
-        } else {
-          enter[i] = new EnterNode(parent, data[i]);
-        }
-      }
-      for (; i < groupLength; ++i) {
-        if (node = group[i]) {
-          exit[i] = node;
-        }
-      }
-    }
-    function bindKey(parent, group, enter, update, exit, data, key) {
-      var i, node, nodeByKeyValue = /* @__PURE__ */ new Map(), groupLength = group.length, dataLength = data.length, keyValues = new Array(groupLength), keyValue;
-      for (i = 0; i < groupLength; ++i) {
-        if (node = group[i]) {
-          keyValues[i] = keyValue = key.call(node, node.__data__, i, group) + "";
-          if (nodeByKeyValue.has(keyValue)) {
-            exit[i] = node;
-          } else {
-            nodeByKeyValue.set(keyValue, node);
-          }
-        }
-      }
-      for (i = 0; i < dataLength; ++i) {
-        keyValue = key.call(parent, data[i], i, data) + "";
-        if (node = nodeByKeyValue.get(keyValue)) {
-          update[i] = node;
-          node.__data__ = data[i];
-          nodeByKeyValue.delete(keyValue);
-        } else {
-          enter[i] = new EnterNode(parent, data[i]);
-        }
-      }
-      for (i = 0; i < groupLength; ++i) {
-        if ((node = group[i]) && nodeByKeyValue.get(keyValues[i]) === node) {
-          exit[i] = node;
-        }
-      }
-    }
-    function datum(node) {
-      return node.__data__;
-    }
-    function selection_data(value, key) {
-      if (!arguments.length) return Array.from(this, datum);
-      var bind = key ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
-      if (typeof value !== "function") value = constant(value);
-      for (var m = groups.length, update = new Array(m), enter = new Array(m), exit = new Array(m), j = 0; j < m; ++j) {
-        var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
-        bind(parent, group, enterGroup, updateGroup, exitGroup, data, key);
-        for (var i0 = 0, i1 = 0, previous, next; i0 < dataLength; ++i0) {
-          if (previous = enterGroup[i0]) {
-            if (i0 >= i1) i1 = i0 + 1;
-            while (!(next = updateGroup[i1]) && ++i1 < dataLength) ;
-            previous._next = next || null;
-          }
-        }
-      }
-      update = new Selection(update, parents);
-      update._enter = enter;
-      update._exit = exit;
-      return update;
-    }
-    function arraylike(data) {
-      return typeof data === "object" && "length" in data ? data : Array.from(data);
-    }
-    function selection_exit() {
-      return new Selection(this._exit || this._groups.map(sparse), this._parents);
-    }
-    function selection_join(onenter, onupdate, onexit) {
-      var enter = this.enter(), update = this, exit = this.exit();
-      if (typeof onenter === "function") {
-        enter = onenter(enter);
-        if (enter) enter = enter.selection();
-      } else {
-        enter = enter.append(onenter + "");
-      }
-      if (onupdate != null) {
-        update = onupdate(update);
-        if (update) update = update.selection();
-      }
-      if (onexit == null) exit.remove();
-      else onexit(exit);
-      return enter && update ? enter.merge(update).order() : update;
-    }
-    function selection_merge(context2) {
-      var selection2 = context2.selection ? context2.selection() : context2;
-      for (var groups0 = this._groups, groups1 = selection2._groups, m0 = groups0.length, m1 = groups1.length, m = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m; ++j) {
-        for (var group0 = groups0[j], group1 = groups1[j], n2 = group0.length, merge = merges[j] = new Array(n2), node, i = 0; i < n2; ++i) {
-          if (node = group0[i] || group1[i]) {
-            merge[i] = node;
-          }
-        }
-      }
-      for (; j < m0; ++j) {
-        merges[j] = groups0[j];
-      }
-      return new Selection(merges, this._parents);
-    }
-    function selection_order() {
-      for (var groups = this._groups, j = -1, m = groups.length; ++j < m; ) {
-        for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
-          if (node = group[i]) {
-            if (next && node.compareDocumentPosition(next) ^ 4) next.parentNode.insertBefore(node, next);
-            next = node;
-          }
-        }
-      }
-      return this;
-    }
-    function selection_sort(compare) {
-      if (!compare) compare = ascending2;
-      function compareNode(a, b) {
-        return a && b ? compare(a.__data__, b.__data__) : !a - !b;
-      }
-      for (var groups = this._groups, m = groups.length, sortgroups = new Array(m), j = 0; j < m; ++j) {
-        for (var group = groups[j], n2 = group.length, sortgroup = sortgroups[j] = new Array(n2), node, i = 0; i < n2; ++i) {
-          if (node = group[i]) {
-            sortgroup[i] = node;
-          }
-        }
-        sortgroup.sort(compareNode);
-      }
-      return new Selection(sortgroups, this._parents).order();
-    }
-    function ascending2(a, b) {
-      return a < b ? -1 : a > b ? 1 : a >= b ? 0 : NaN;
-    }
-    function selection_call() {
-      var callback = arguments[0];
-      arguments[0] = this;
-      callback.apply(null, arguments);
-      return this;
-    }
-    function selection_nodes() {
-      return Array.from(this);
-    }
-    function selection_node() {
-      for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
-        for (var group = groups[j], i = 0, n2 = group.length; i < n2; ++i) {
-          var node = group[i];
-          if (node) return node;
-        }
+    const note_index = ((root_index + position) % chromatic_scale.length + chromatic_scale.length) % chromatic_scale.length;
+    const note22 = chromatic_scale[note_index];
+    if (notes) {
+      for (const name2 of notes) {
+        if (normalizedPitchClass(name2) === note22) return name2;
       }
       return null;
     }
-    function selection_size() {
-      let size = 0;
-      for (const node of this) ++size;
-      return size;
+    return note22;
+  }
+  function noteIndex(name2) {
+    const pitchClass2 = normalizedPitchClass(name2);
+    const index = pitchClass2 === null ? -1 : chromatic_scale.indexOf(pitchClass2);
+    if (index === -1) {
+      throw Error(`Note unknown: ${name2}`);
     }
-    function selection_empty() {
-      return !this.node();
+    return index;
+  }
+  function noteLabel(name2) {
+    return name2.replace(/^[a-g]/, (letter) => letter.toUpperCase()).replace(/b/g, "\u266D").replace(/#/g, "\u266F");
+  }
+  function validateInstrument(instrument) {
+    if (!instrument || typeof instrument !== "object") {
+      throw new TypeError("Invalid instrument: expected an instrument configuration object.");
     }
-    function selection_each(callback) {
-      for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
-        for (var group = groups[j], i = 0, n2 = group.length, node; i < n2; ++i) {
-          if (node = group[i]) callback.call(node, node.__data__, i, group);
-        }
+    if (!Array.isArray(instrument.tuning) || instrument.tuning.length === 0) {
+      throw new TypeError("Invalid instrument: tuning must contain at least one string note.");
+    }
+    if (!Array.isArray(instrument.string_gauges) || instrument.string_gauges.length !== instrument.tuning.length) {
+      throw new RangeError("Invalid instrument: string_gauges must contain exactly one value per tuning entry.");
+    }
+    if (!Number.isInteger(instrument.fret_count) || instrument.fret_count < 0) {
+      throw new RangeError("Invalid instrument: fret_count must be a non-negative integer.");
+    }
+    if (!Array.isArray(instrument.fret_markers)) {
+      throw new TypeError("Invalid instrument: fret_markers must be an array.");
+    }
+    instrument.tuning.forEach((name2, index) => {
+      if (typeof name2 !== "string" || name2.trim() === "") {
+        throw new TypeError(`Invalid instrument: tuning[${index}] must be a note name with an octave.`);
       }
-      return this;
-    }
-    function attrRemove(name2) {
-      return function() {
-        this.removeAttribute(name2);
-      };
-    }
-    function attrRemoveNS(fullname) {
-      return function() {
-        this.removeAttributeNS(fullname.space, fullname.local);
-      };
-    }
-    function attrConstant(name2, value) {
-      return function() {
-        this.setAttribute(name2, value);
-      };
-    }
-    function attrConstantNS(fullname, value) {
-      return function() {
-        this.setAttributeNS(fullname.space, fullname.local, value);
-      };
-    }
-    function attrFunction(name2, value) {
-      return function() {
-        var v = value.apply(this, arguments);
-        if (v == null) this.removeAttribute(name2);
-        else this.setAttribute(name2, v);
-      };
-    }
-    function attrFunctionNS(fullname, value) {
-      return function() {
-        var v = value.apply(this, arguments);
-        if (v == null) this.removeAttributeNS(fullname.space, fullname.local);
-        else this.setAttributeNS(fullname.space, fullname.local, v);
-      };
-    }
-    function selection_attr(name2, value) {
-      var fullname = namespace(name2);
-      if (arguments.length < 2) {
-        var node = this.node();
-        return fullname.local ? node.getAttributeNS(fullname.space, fullname.local) : node.getAttribute(fullname);
+      try {
+        noteIndex(name2);
+      } catch {
+        throw new Error(`Invalid instrument: tuning[${index}] ("${name2}") is not a recognized note.`);
       }
-      return this.each((value == null ? fullname.local ? attrRemoveNS : attrRemove : typeof value === "function" ? fullname.local ? attrFunctionNS : attrFunction : fullname.local ? attrConstantNS : attrConstant)(fullname, value));
-    }
-    function defaultView(node) {
-      return node.ownerDocument && node.ownerDocument.defaultView || node.document && node || node.defaultView;
-    }
-    function styleRemove(name2) {
-      return function() {
-        this.style.removeProperty(name2);
-      };
-    }
-    function styleConstant(name2, value, priority) {
-      return function() {
-        this.style.setProperty(name2, value, priority);
-      };
-    }
-    function styleFunction(name2, value, priority) {
-      return function() {
-        var v = value.apply(this, arguments);
-        if (v == null) this.style.removeProperty(name2);
-        else this.style.setProperty(name2, v, priority);
-      };
-    }
-    function selection_style(name2, value, priority) {
-      return arguments.length > 1 ? this.each((value == null ? styleRemove : typeof value === "function" ? styleFunction : styleConstant)(name2, value, priority == null ? "" : priority)) : styleValue(this.node(), name2);
-    }
-    function styleValue(node, name2) {
-      return node.style.getPropertyValue(name2) || defaultView(node).getComputedStyle(node, null).getPropertyValue(name2);
-    }
-    function propertyRemove(name2) {
-      return function() {
-        delete this[name2];
-      };
-    }
-    function propertyConstant(name2, value) {
-      return function() {
-        this[name2] = value;
-      };
-    }
-    function propertyFunction(name2, value) {
-      return function() {
-        var v = value.apply(this, arguments);
-        if (v == null) delete this[name2];
-        else this[name2] = v;
-      };
-    }
-    function selection_property(name2, value) {
-      return arguments.length > 1 ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name2, value)) : this.node()[name2];
-    }
-    function classArray(string) {
-      return string.trim().split(/^|\s+/);
-    }
-    function classList(node) {
-      return node.classList || new ClassList(node);
-    }
-    function ClassList(node) {
-      this._node = node;
-      this._names = classArray(node.getAttribute("class") || "");
-    }
-    ClassList.prototype = {
-      add: function(name2) {
-        var i = this._names.indexOf(name2);
-        if (i < 0) {
-          this._names.push(name2);
-          this._node.setAttribute("class", this._names.join(" "));
-        }
-      },
-      remove: function(name2) {
-        var i = this._names.indexOf(name2);
-        if (i >= 0) {
-          this._names.splice(i, 1);
-          this._node.setAttribute("class", this._names.join(" "));
-        }
-      },
-      contains: function(name2) {
-        return this._names.indexOf(name2) >= 0;
-      }
-    };
-    function classedAdd(node, names3) {
-      var list = classList(node), i = -1, n2 = names3.length;
-      while (++i < n2) list.add(names3[i]);
-    }
-    function classedRemove(node, names3) {
-      var list = classList(node), i = -1, n2 = names3.length;
-      while (++i < n2) list.remove(names3[i]);
-    }
-    function classedTrue(names3) {
-      return function() {
-        classedAdd(this, names3);
-      };
-    }
-    function classedFalse(names3) {
-      return function() {
-        classedRemove(this, names3);
-      };
-    }
-    function classedFunction(names3, value) {
-      return function() {
-        (value.apply(this, arguments) ? classedAdd : classedRemove)(this, names3);
-      };
-    }
-    function selection_classed(name2, value) {
-      var names3 = classArray(name2 + "");
-      if (arguments.length < 2) {
-        var list = classList(this.node()), i = -1, n2 = names3.length;
-        while (++i < n2) if (!list.contains(names3[i])) return false;
-        return true;
-      }
-      return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names3, value));
-    }
-    function textRemove() {
-      this.textContent = "";
-    }
-    function textConstant(value) {
-      return function() {
-        this.textContent = value;
-      };
-    }
-    function textFunction(value) {
-      return function() {
-        var v = value.apply(this, arguments);
-        this.textContent = v == null ? "" : v;
-      };
-    }
-    function selection_text(value) {
-      return arguments.length ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value)) : this.node().textContent;
-    }
-    function htmlRemove() {
-      this.innerHTML = "";
-    }
-    function htmlConstant(value) {
-      return function() {
-        this.innerHTML = value;
-      };
-    }
-    function htmlFunction(value) {
-      return function() {
-        var v = value.apply(this, arguments);
-        this.innerHTML = v == null ? "" : v;
-      };
-    }
-    function selection_html(value) {
-      return arguments.length ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value)) : this.node().innerHTML;
-    }
-    function raise() {
-      if (this.nextSibling) this.parentNode.appendChild(this);
-    }
-    function selection_raise() {
-      return this.each(raise);
-    }
-    function lower() {
-      if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
-    }
-    function selection_lower() {
-      return this.each(lower);
-    }
-    function selection_append(name2) {
-      var create = typeof name2 === "function" ? name2 : creator(name2);
-      return this.select(function() {
-        return this.appendChild(create.apply(this, arguments));
-      });
-    }
-    function constantNull() {
-      return null;
-    }
-    function selection_insert(name2, before) {
-      var create = typeof name2 === "function" ? name2 : creator(name2), select2 = before == null ? constantNull : typeof before === "function" ? before : selector(before);
-      return this.select(function() {
-        return this.insertBefore(create.apply(this, arguments), select2.apply(this, arguments) || null);
-      });
-    }
-    function remove() {
-      var parent = this.parentNode;
-      if (parent) parent.removeChild(this);
-    }
-    function selection_remove() {
-      return this.each(remove);
-    }
-    function selection_cloneShallow() {
-      var clone = this.cloneNode(false), parent = this.parentNode;
-      return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
-    }
-    function selection_cloneDeep() {
-      var clone = this.cloneNode(true), parent = this.parentNode;
-      return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
-    }
-    function selection_clone(deep) {
-      return this.select(deep ? selection_cloneDeep : selection_cloneShallow);
-    }
-    function selection_datum(value) {
-      return arguments.length ? this.property("__data__", value) : this.node().__data__;
-    }
-    function contextListener(listener) {
-      return function(event) {
-        listener.call(this, event, this.__data__);
-      };
-    }
-    function parseTypenames(typenames) {
-      return typenames.trim().split(/^|\s+/).map(function(t) {
-        var name2 = "", i = t.indexOf(".");
-        if (i >= 0) name2 = t.slice(i + 1), t = t.slice(0, i);
-        return { type: t, name: name2 };
-      });
-    }
-    function onRemove(typename) {
-      return function() {
-        var on = this.__on;
-        if (!on) return;
-        for (var j = 0, i = -1, m = on.length, o; j < m; ++j) {
-          if (o = on[j], (!typename.type || o.type === typename.type) && o.name === typename.name) {
-            this.removeEventListener(o.type, o.listener, o.options);
-          } else {
-            on[++i] = o;
-          }
-        }
-        if (++i) on.length = i;
-        else delete this.__on;
-      };
-    }
-    function onAdd(typename, value, options) {
-      return function() {
-        var on = this.__on, o, listener = contextListener(value);
-        if (on) for (var j = 0, m = on.length; j < m; ++j) {
-          if ((o = on[j]).type === typename.type && o.name === typename.name) {
-            this.removeEventListener(o.type, o.listener, o.options);
-            this.addEventListener(o.type, o.listener = listener, o.options = options);
-            o.value = value;
-            return;
-          }
-        }
-        this.addEventListener(typename.type, listener, options);
-        o = { type: typename.type, name: typename.name, value, listener, options };
-        if (!on) this.__on = [o];
-        else on.push(o);
-      };
-    }
-    function selection_on(typename, value, options) {
-      var typenames = parseTypenames(typename + ""), i, n2 = typenames.length, t;
-      if (arguments.length < 2) {
-        var on = this.node().__on;
-        if (on) for (var j = 0, m = on.length, o; j < m; ++j) {
-          for (i = 0, o = on[j]; i < n2; ++i) {
-            if ((t = typenames[i]).type === o.type && t.name === o.name) {
-              return o.value;
-            }
-          }
-        }
-        return;
-      }
-      on = value ? onAdd : onRemove;
-      for (i = 0; i < n2; ++i) this.each(on(typenames[i], value, options));
-      return this;
-    }
-    function dispatchEvent(node, type, params) {
-      var window3 = defaultView(node), event = window3.CustomEvent;
-      if (typeof event === "function") {
-        event = new event(type, params);
-      } else {
-        event = window3.document.createEvent("Event");
-        if (params) event.initEvent(type, params.bubbles, params.cancelable), event.detail = params.detail;
-        else event.initEvent(type, false, false);
-      }
-      node.dispatchEvent(event);
-    }
-    function dispatchConstant(type, params) {
-      return function() {
-        return dispatchEvent(this, type, params);
-      };
-    }
-    function dispatchFunction(type, params) {
-      return function() {
-        return dispatchEvent(this, type, params.apply(this, arguments));
-      };
-    }
-    function selection_dispatch(type, params) {
-      return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
-    }
-    function* selection_iterator() {
-      for (var groups = this._groups, j = 0, m = groups.length; j < m; ++j) {
-        for (var group = groups[j], i = 0, n2 = group.length, node; i < n2; ++i) {
-          if (node = group[i]) yield node;
-        }
-      }
-    }
-    var root = [null];
-    function Selection(groups, parents) {
-      this._groups = groups;
-      this._parents = parents;
-    }
-    function selection() {
-      return new Selection([[document.documentElement]], root);
-    }
-    function selection_selection() {
-      return this;
-    }
-    Selection.prototype = selection.prototype = {
-      constructor: Selection,
-      select: selection_select,
-      selectAll: selection_selectAll,
-      selectChild: selection_selectChild,
-      selectChildren: selection_selectChildren,
-      filter: selection_filter,
-      data: selection_data,
-      enter: selection_enter,
-      exit: selection_exit,
-      join: selection_join,
-      merge: selection_merge,
-      selection: selection_selection,
-      order: selection_order,
-      sort: selection_sort,
-      call: selection_call,
-      nodes: selection_nodes,
-      node: selection_node,
-      size: selection_size,
-      empty: selection_empty,
-      each: selection_each,
-      attr: selection_attr,
-      style: selection_style,
-      property: selection_property,
-      classed: selection_classed,
-      text: selection_text,
-      html: selection_html,
-      raise: selection_raise,
-      lower: selection_lower,
-      append: selection_append,
-      insert: selection_insert,
-      remove: selection_remove,
-      clone: selection_clone,
-      datum: selection_datum,
-      on: selection_on,
-      dispatch: selection_dispatch,
-      [Symbol.iterator]: selection_iterator
-    };
-    function select(selector2) {
-      return typeof selector2 === "string" ? new Selection([[document.querySelector(selector2)]], [document.documentElement]) : new Selection([[selector2]], root);
-    }
-    var nextId = 0;
-    function local() {
-      return new Local();
-    }
-    function Local() {
-      this._ = "@" + (++nextId).toString(36);
-    }
-    Local.prototype = local.prototype = {
-      constructor: Local,
-      get: function(node) {
-        var id = this._;
-        while (!(id in node)) if (!(node = node.parentNode)) return;
-        return node[id];
-      },
-      set: function(node, value) {
-        return node[this._] = value;
-      },
-      remove: function(node) {
-        return this._ in node && delete node[this._];
-      },
-      toString: function() {
-        return this._;
-      }
-    };
-    var e = /* @__PURE__ */ new Map([["A", "A"], ["G##", "A"], ["Gx", "A"], ["Bbb", "A"], ["A#", "Bb"], ["Bb", "Bb"], ["Cbb", "Bb"], ["B", "B"], ["A##", "B"], ["Ax", "B"], ["Cb", "B"], ["C", "C"], ["B#", "C"], ["Dbb", "C"], ["C#", "Db"], ["B##", "Db"], ["Bx", "Db"], ["Db", "Db"], ["D", "D"], ["C##", "D"], ["Cx", "D"], ["Ebb", "D"], ["D#", "Eb"], ["Eb", "Eb"], ["Fbb", "Eb"], ["E", "E"], ["D##", "E"], ["Dx", "E"], ["Fb", "E"], ["F", "F"], ["E#", "F"], ["Gbb", "F"], ["F#", "Gb"], ["E##", "Gb"], ["Ex", "Gb"], ["Gb", "Gb"], ["G", "G"], ["F##", "G"], ["Fx", "G"], ["Abb", "G"], ["G#", "Ab"], ["Ab", "Ab"]]);
-    var n = /* @__PURE__ */ new Map([["A", "#8dd3c7"], ["Bb", "#cae9be"], ["B", "#ffffb3"], ["C", "#bebada"], ["Db", "#e49ea5"], ["D", "#fb8072"], ["Eb", "#cc9ba2"], ["E", "#80b1d3"], ["F", "#fdb462"], ["Gb", "#dbca65"], ["G", "#b3de69"], ["Ab", "#a5d89a"]]);
-    function r(b) {
-      if (!e.has(b)) {
-        console.error(`Note name ${b} not recognized.`);
-        return;
-      }
-      return n.get(e.get(b));
-    }
-    function isNamedPitch2(src) {
-      return src !== null && typeof src === "object" && "name" in src && typeof src.name === "string" ? true : false;
-    }
-    function isPitch2(pitch3) {
-      return pitch3 !== null && typeof pitch3 === "object" && "step" in pitch3 && typeof pitch3.step === "number" && "alt" in pitch3 && typeof pitch3.alt === "number" && !isNaN(pitch3.step) && !isNaN(pitch3.alt) ? true : false;
-    }
-    var FIFTHS2 = [
-      0,
-      2,
-      4,
-      -1,
-      1,
-      3,
-      5
-    ];
-    var STEPS_TO_OCTS2 = FIFTHS2.map((fifths) => Math.floor(fifths * 7 / 12));
-    function coordinates2(pitch3) {
-      const { step, alt, oct, dir = 1 } = pitch3;
-      const f = FIFTHS2[step] + 7 * alt;
-      if (oct === void 0) return [dir * f];
-      const o = oct - STEPS_TO_OCTS2[step] - 4 * alt;
-      return [dir * f, dir * o];
-    }
-    var fillStr3 = (s, n2) => Array(Math.abs(n2) + 1).join(s);
-    var NoNote2 = Object.freeze({
-      empty: true,
-      name: "",
-      letter: "",
-      acc: "",
-      pc: "",
-      step: NaN,
-      alt: NaN,
-      chroma: NaN,
-      height: NaN,
-      coord: [],
-      midi: null,
-      freq: null
-    });
-    var cache5 = /* @__PURE__ */ new Map();
-    var stepToLetter2 = (step) => "CDEFGAB".charAt(step);
-    var altToAcc2 = (alt) => alt < 0 ? fillStr3("b", -alt) : fillStr3("#", alt);
-    var accToAlt2 = (acc) => acc[0] === "b" ? -acc.length : acc.length;
-    function note2(src) {
-      const stringSrc = JSON.stringify(src);
-      const cached3 = cache5.get(stringSrc);
-      if (cached3) return cached3;
-      const value = typeof src === "string" ? parse4(src) : isPitch2(src) ? note2(pitchName3(src)) : isNamedPitch2(src) ? note2(src.name) : NoNote2;
-      if (!value.empty) cache5.set(stringSrc, value);
-      return value;
-    }
-    var REGEX5 = /^([a-gA-G]?)(#{1,}|b{1,}|x{1,}|)(-?\d+|)\s*(.*)$/;
-    function tokenizeNote2(str) {
-      const m = REGEX5.exec(str);
-      return m ? [
-        m[1].toUpperCase(),
-        m[2].replace(/x/g, "##"),
-        m[3],
-        m[4]
-      ] : [
-        "",
-        "",
-        "",
-        ""
-      ];
-    }
-    var mod2 = (n2, m) => (n2 % m + m) % m;
-    var SEMI2 = [
-      0,
-      2,
-      4,
-      5,
-      7,
-      9,
-      11
-    ];
-    function parse4(noteName) {
-      const tokens = tokenizeNote2(noteName);
-      if (tokens[0] === "" || tokens[3] !== "") return NoNote2;
-      const letter = tokens[0];
-      const acc = tokens[1];
-      const octStr = tokens[2];
-      const step = (letter.charCodeAt(0) + 3) % 7;
-      const alt = accToAlt2(acc);
-      const oct = octStr.length ? Number(octStr) || 0 : void 0;
-      const coord = coordinates2({
-        step,
-        alt,
-        oct
-      });
-      const name2 = pitchName3({
-        step,
-        alt,
-        oct
-      });
-      const pc = letter + acc;
-      const chroma3 = (SEMI2[step] + alt + 120) % 12;
-      const height = oct === void 0 ? mod2(SEMI2[step] + alt, 12) - 1188 : SEMI2[step] + alt + 12 * (oct + 1);
-      const midi22 = height >= 0 && height <= 127 ? height : null;
-      return {
-        empty: false,
-        acc,
-        alt,
-        chroma: chroma3,
-        coord,
-        freq: oct === void 0 ? null : Math.pow(2, (height - 69) / 12) * 440,
-        height,
-        letter,
-        midi: midi22,
-        name: name2,
-        oct,
-        pc,
-        step
-      };
-    }
-    function pitchName3(props) {
-      const { step, alt, oct } = props;
-      const letter = stepToLetter2(step);
-      if (!letter) return "";
-      const pc = letter + altToAcc2(alt);
-      return oct || oct === 0 ? pc + oct : pc;
-    }
-    var L22 = Math.log(2);
-    var L4402 = Math.log(440);
-    var SHARPS2 = "C C# D D# E F F# G G# A A# B".split(" ");
-    var FLATS2 = "C Db D Eb E F Gb G Ab A Bb B".split(" ");
-    function midiToNoteName2(midi22, options = {}) {
-      if (isNaN(midi22) || midi22 === -Infinity || midi22 === Infinity) return "";
-      midi22 = Math.round(midi22);
-      const pc = (options.sharps === true ? SHARPS2 : FLATS2)[(midi22 % 12 + 12) % 12];
-      if (options.pitchClass) return pc;
-      return pc + (Math.floor(midi22 / 12) - 1);
-    }
-    var FIFTHS22 = [
-      0,
-      2,
-      4,
-      -1,
-      1,
-      3,
-      5
-    ];
-    var STEPS_TO_OCTS22 = FIFTHS22.map((fifths) => Math.floor(fifths * 7 / 12));
-    var NoInterval2 = Object.freeze({
-      empty: true,
-      name: "",
-      num: NaN,
-      q: "",
-      type: "",
-      step: NaN,
-      alt: NaN,
-      dir: NaN,
-      simple: NaN,
-      semitones: NaN,
-      chroma: NaN,
-      coord: [],
-      oct: NaN
-    });
-    var get8 = note2;
-    var midi2 = (note22) => get8(note22).midi;
-    function enharmonic2(noteName, destName) {
-      const src = get8(noteName);
-      if (src.empty) return "";
-      const dest = get8(destName || midiToNoteName2(src.midi || src.chroma, {
-        sharps: src.alt < 0,
-        pitchClass: true
-      }));
-      if (dest.empty || dest.chroma !== src.chroma) return "";
-      if (src.oct === void 0) return dest.pc;
-      const srcChroma = src.chroma - src.alt;
-      const destChroma = dest.chroma - dest.alt;
-      const destOctOffset = srcChroma > 11 || destChroma < 0 ? -1 : srcChroma < 0 || destChroma > 11 ? 1 : 0;
-      const destOct = src.oct + destOctOffset;
-      return dest.pc + destOct;
-    }
-    var chromatic_scale = ["A", "A#", "B", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#"];
-    function normalizedPitchClass(name2) {
-      const note22 = get8(name2);
-      if (!note22.letter) return null;
-      if (chromatic_scale.includes(note22.pc)) return note22.pc;
-      const alternative = enharmonic2(note22.pc);
-      return chromatic_scale.includes(alternative) ? alternative : null;
-    }
-    function noteAtPosition(root_index, position, notes2) {
-      if (!Number.isInteger(root_index) || !Number.isInteger(position)) {
-        throw new RangeError("Note indexes and fret positions must be integers.");
-      }
-      const note_index = ((root_index + position) % chromatic_scale.length + chromatic_scale.length) % chromatic_scale.length;
-      const note22 = chromatic_scale[note_index];
-      if (notes2) {
-        for (const name2 of notes2) {
-          if (normalizedPitchClass(name2) === note22) return name2;
-        }
-        return null;
-      }
-      return note22;
-    }
-    function noteIndex(name2) {
-      const pitchClass2 = normalizedPitchClass(name2);
-      const index4 = pitchClass2 === null ? -1 : chromatic_scale.indexOf(pitchClass2);
-      if (index4 === -1) {
-        throw Error(`Note unknown: ${name2}`);
-      }
-      return index4;
-    }
-    function noteLabel(name2) {
-      return name2.replace(/b/g, "\u266D").replace(/#/g, "\u266F");
-    }
-    function validateInstrument(instrument) {
-      if (!instrument || typeof instrument !== "object") {
-        throw new TypeError("Invalid instrument: expected an instrument configuration object.");
-      }
-      if (!Array.isArray(instrument.tuning) || instrument.tuning.length === 0) {
-        throw new TypeError("Invalid instrument: tuning must contain at least one string note.");
-      }
-      if (!Array.isArray(instrument.string_gauges) || instrument.string_gauges.length !== instrument.tuning.length) {
-        throw new RangeError("Invalid instrument: string_gauges must contain exactly one value per tuning entry.");
-      }
-      if (!Number.isInteger(instrument.fret_count) || instrument.fret_count < 0) {
-        throw new RangeError("Invalid instrument: fret_count must be a non-negative integer.");
-      }
-      if (!Array.isArray(instrument.fret_markers)) {
-        throw new TypeError("Invalid instrument: fret_markers must be an array.");
-      }
-      instrument.tuning.forEach((name2, index4) => {
-        if (typeof name2 !== "string" || name2.trim() === "") {
-          throw new TypeError(`Invalid instrument: tuning[${index4}] must be a note name with an octave.`);
-        }
-        try {
-          noteIndex(name2);
-        } catch {
-          throw new Error(`Invalid instrument: tuning[${index4}] ("${name2}") is not a recognized note.`);
-        }
-        const openMidi = midi2(name2);
-        if (openMidi === null || !Number.isInteger(openMidi) || openMidi < 0 || openMidi > 127) {
-          throw new RangeError(
-            `Invalid instrument: tuning[${index4}] ("${name2}") must resolve to a MIDI note between 0 and 127.`
-          );
-        }
-        if (openMidi + instrument.fret_count > 127) {
-          throw new RangeError(
-            `Invalid instrument: tuning[${index4}] ("${name2}") exceeds MIDI note 127 within the configured fret range.`
-          );
-        }
-      });
-      instrument.string_gauges.forEach((gauge, index4) => {
-        if (typeof gauge !== "number" || !Number.isFinite(gauge) || gauge <= 0) {
-          throw new RangeError(`Invalid instrument: string_gauges[${index4}] must be a positive finite number.`);
-        }
-      });
-      instrument.fret_markers.forEach((fret, index4) => {
-        if (!Number.isInteger(fret) || fret < 1) {
-          throw new RangeError(`Invalid instrument: fret_markers[${index4}] must be a positive integer.`);
-        }
-      });
-    }
-    var bass = {
-      tuning: ["G2", "D2", "A1", "E1"],
-      string_gauges: [0.045, 0.065, 0.085, 0.105],
-      fret_count: 12,
-      fret_markers: [3, 5, 7, 9, 12, 15, 17, 19]
-    };
-    var guitar = {
-      tuning: ["E4", "B3", "G3", "D3", "A2", "E2"],
-      string_gauges: [0.01, 0.013, 0.017, 0.026, 0.036, 0.046],
-      fret_count: 12,
-      fret_markers: [3, 5, 7, 9, 12, 15, 17, 19, 21, 24]
-    };
-    var ukulele2 = {
-      tuning: ["A4", "E4", "C4", "G4"],
-      string_gauges: [0.024, 0.031, 0.037, 0.026],
-      fret_count: 12,
-      fret_markers: [5, 7, 10, 12, 15, 17, 19]
-    };
-    function asSelection(element) {
-      return select(element);
-    }
-    function drawCircle(parent, cx, cy, radius, fill = "#cccccc", stroke, stroke_width, title) {
-      const circle = parent.append("svg:circle").attr("cx", cx).attr("cy", cy).attr("r", radius).style("fill", fill);
-      if (stroke) circle.style("stroke", stroke);
-      if (typeof stroke_width === "number") circle.style("stroke-width", stroke_width);
-      if (title) circle.append("svg:title").text(title);
-      return circle;
-    }
-    var Fretboard2 = class {
-      /**
-       * @param instrument - validated tuning and fretboard geometry
-       * @param selector - CSS selector for the container element
-       * @param width - optional fixed width; when omitted, the board responds to container resizing
-       */
-      constructor(instrument, selector2, width) {
-        this.dim = {
-          fret_distance: 0,
-          string_distance: 0,
-          note_radius: 0,
-          fret_marker_radius: 0
-        };
-        this.noteGroups = /* @__PURE__ */ new Map();
-        this.notesByPosition = /* @__PURE__ */ new Map();
-        this.renderedWidth = 0;
-        this.destroyed = false;
-        validateInstrument(instrument);
-        this.instrument = {
-          tuning: [...instrument.tuning],
-          string_gauges: [...instrument.string_gauges],
-          fret_count: instrument.fret_count,
-          fret_markers: [...instrument.fret_markers]
-        };
-        const container = select(selector2);
-        if (container.empty()) {
-          throw Error(`Element not found: ${selector2}`);
-        }
-        const node = container.node();
-        if (!node) {
-          throw Error(`Element not found: ${selector2}`);
-        }
-        this.container = node;
-        this.render(width);
-        if (typeof width === "undefined") this.observeContainer();
-      }
-      boardWidth(requestedWidth) {
-        const width = typeof requestedWidth === "undefined" ? this.container.getBoundingClientRect().width * 0.95 : requestedWidth;
-        if (!Number.isFinite(width) || width < 0) {
-          throw new RangeError("Fretboard width must be a finite, non-negative number.");
-        }
-        const min_width = 26 * (this.instrument.fret_count + 1);
-        return Math.max(min_width, width);
-      }
-      render(requestedWidth) {
-        const width = this.boardWidth(requestedWidth);
-        this.svg?.remove();
-        this.noteGroups.clear();
-        const fret_distance = width / (this.instrument.fret_count + 1);
-        const string_distance = fret_distance * 0.65;
-        const margin_horizontal = fret_distance * 0.8;
-        const margin_vertical = string_distance * 0.5;
-        const height = string_distance * this.instrument.tuning.length + margin_vertical;
-        this.svg = asSelection(this.container).append("svg").attr("class", "fretboard").attr("width", width).attr("height", height).attr("viewBox", `0 0 ${width} ${height}`);
-        this.dim = {
-          fret_distance,
-          string_distance,
-          note_radius: fret_distance * 0.23,
-          fret_marker_radius: fret_distance * 0.069
-        };
-        const transform = `translate(${margin_horizontal}, ${margin_vertical})`;
-        this.groups = {
-          frets: this.svg.append("g").attr("class", "frets").attr("transform", transform),
-          fret_markers: this.svg.append("g").attr("class", "fret_markers").attr("transform", transform),
-          strings: this.svg.append("g").attr("class", "strings").attr("transform", transform),
-          notes: this.svg.append("g").attr("class", "notes").attr("transform", transform)
-        };
-        this.drawFrets();
-        this.drawFretMarkers(height - margin_vertical);
-        this.drawStrings(width - margin_horizontal * 1.2);
-        this.renderedWidth = width;
-        for (const [key, note22] of this.notesByPosition) {
-          const [stringIndex, fretIndex] = key.split(":").map(Number);
-          this.renderNoteAtPosition(note22, stringIndex, fretIndex);
-        }
-      }
-      observeContainer() {
-        if (typeof ResizeObserver === "undefined" || this.resizeObserver) return;
-        this.resizeObserver = new ResizeObserver(() => {
-          const nextWidth = this.boardWidth();
-          if (Math.abs(nextWidth - this.renderedWidth) > 0.5) {
-            this.render(nextWidth);
-          }
-        });
-        this.resizeObserver.observe(this.container);
-      }
-      assertActive() {
-        if (this.destroyed) {
-          throw new Error("This fretboard has been destroyed and can no longer be used.");
-        }
-      }
-      stopObservingContainer() {
-        this.resizeObserver?.disconnect();
-        this.resizeObserver = void 0;
-      }
-      drawFrets() {
-        const height = this.dim.string_distance * (this.instrument.tuning.length - 1);
-        const width = this.dim.fret_distance * 0.06;
-        const padding = height * 0.03;
-        const y1 = -padding / 2;
-        const y2 = height + padding;
-        for (let i = 0; i <= this.instrument.fret_count; i++) {
-          const offset = i * this.dim.fret_distance;
-          let stroke_width = width;
-          if (i === 0) stroke_width *= 1.5;
-          this.groups.frets.append("svg:line").attr("x1", offset).attr("y1", y1).attr("x2", offset).attr("y2", y2).style("stroke", "#222222").style("stroke-width", stroke_width).append("svg:title").text(i);
-        }
-      }
-      drawFretMarkers(pos_bottom) {
-        const cy = pos_bottom - this.dim.fret_marker_radius * 3;
-        for (const fret of this.instrument.fret_markers) {
-          if (fret > this.instrument.fret_count) continue;
-          let cx = fret * this.dim.fret_distance - this.dim.fret_distance / 2;
-          if (fret % 12 === 0) {
-            const offset = this.dim.fret_marker_radius * 1.3;
-            drawCircle(this.groups.fret_markers, cx + offset, cy, this.dim.fret_marker_radius);
-            cx -= offset;
-          }
-          drawCircle(this.groups.fret_markers, cx, cy, this.dim.fret_marker_radius);
-        }
-      }
-      drawStrings(width) {
-        const padding = this.dim.fret_distance * 0.01;
-        const x1 = -padding / 2;
-        const x2 = width + padding;
-        for (let i = 0; i < this.instrument.tuning.length; i++) {
-          const offset = i * this.dim.string_distance;
-          this.groups.strings.append("svg:line").attr("x1", x1).attr("y1", offset).attr("x2", x2).attr("y2", offset).style("stroke", "#444444").style("stroke-width", this.instrument.string_gauges[i] * this.dim.string_distance).append("svg:title").text(this.instrument.tuning[i]);
-        }
-      }
-      positionKey(string_idx, fret_idx) {
-        return `${string_idx}:${fret_idx}`;
-      }
-      assertPosition(string_idx, fret_idx) {
-        if (!Number.isInteger(string_idx) || string_idx < 0 || string_idx >= this.instrument.tuning.length) {
-          throw new RangeError(`String index must be an integer between 0 and ${this.instrument.tuning.length - 1}.`);
-        }
-        if (!Number.isInteger(fret_idx) || fret_idx < 0 || fret_idx > this.instrument.fret_count) {
-          throw new RangeError(`Fret index must be an integer between 0 and ${this.instrument.fret_count}.`);
-        }
-      }
-      renderNoteAtPosition(note22, string_idx, fret_idx) {
-        const key = this.positionKey(string_idx, fret_idx);
-        this.noteGroups.get(key)?.remove();
-        const cy = string_idx * this.dim.string_distance;
-        const label = noteLabel(note22);
-        const reduce = 5 * (1 - 1 / label.length);
-        const font_size = Math.max(6, this.dim.note_radius * 1.05 - reduce);
-        const cx = fret_idx * this.dim.fret_distance - this.dim.fret_distance * 0.5;
-        const openMidi = midi2(this.instrument.tuning[string_idx]);
-        if (openMidi === null || !Number.isInteger(openMidi)) {
-          throw new Error(`Cannot calculate MIDI value for tuning note: ${this.instrument.tuning[string_idx]}`);
-        }
-        const midi_value = openMidi + fret_idx;
-        if (midi_value < 0 || midi_value > 127) {
-          throw new RangeError(`MIDI value ${midi_value} is outside the supported range 0\u2013127.`);
-        }
-        const group = this.groups.notes.append("g").attr("class", "note").attr("data-string", string_idx).attr("data-fret", fret_idx).attr("role", "button").attr("tabindex", 0).attr(
-          "aria-label",
-          `${note22}, string ${string_idx + 1}, ${fret_idx === 0 ? "open string" : `fret ${fret_idx}`}`
+      const openMidi = midi2(name2);
+      if (openMidi === null || !Number.isInteger(openMidi) || openMidi < 0 || openMidi > 127) {
+        throw new RangeError(
+          `Invalid instrument: tuning[${index}] ("${name2}") must resolve to a MIDI note between 0 and 127.`
         );
-        drawCircle(
-          group,
-          cx,
-          cy,
-          this.dim.note_radius,
-          r(note22),
-          "#999999",
-          this.dim.note_radius * 0.1,
-          note22
+      }
+      if (openMidi + instrument.fret_count > 127) {
+        throw new RangeError(
+          `Invalid instrument: tuning[${index}] ("${name2}") exceeds MIDI note 127 within the configured fret range.`
         );
-        group.append("svg:text").attr("x", cx).attr("y", cy).attr("dy", "0.38em").attr("fill", "#000000").style("text-anchor", "middle").style("font-size", `${font_size}px`).style("font-family", "Roboto,Ubuntu,Helvetica,Arial,sans-serif").text(label);
-        const emit = (target) => {
-          if (!(target instanceof Element)) return;
-          target.dispatchEvent(new CustomEvent("traste:note", {
-            detail: { note: note22, midi: midi_value, string: string_idx, fret: fret_idx },
-            bubbles: true
-          }));
-        };
-        group.on("click", (event) => emit(event.target));
-        group.on("keydown", (event) => {
-          const keyboardEvent = event;
-          if (keyboardEvent.key !== "Enter" && keyboardEvent.key !== " ") return;
-          keyboardEvent.preventDefault();
-          emit(event.currentTarget);
-        });
-        this.noteGroups.set(key, group);
       }
-      /**
-       * Draw a note at a physical fretboard position.
-       *
-       * If that string/fret position already contains a note, it is updated in
-       * place. The same pitch at another position remains a separate note.
-       */
-      drawNoteAtPosition(note22, string_idx, fret_idx) {
-        this.assertActive();
-        this.assertPosition(string_idx, fret_idx);
-        noteIndex(note22);
-        const key = this.positionKey(string_idx, fret_idx);
-        this.notesByPosition.set(key, note22);
-        this.renderNoteAtPosition(note22, string_idx, fret_idx);
+    });
+    instrument.string_gauges.forEach((gauge, index) => {
+      if (typeof gauge !== "number" || !Number.isFinite(gauge) || gauge <= 0) {
+        throw new RangeError(`Invalid instrument: string_gauges[${index}] must be a positive finite number.`);
       }
-      /**
-       * Add matching notes to the current display without clearing existing notes.
-       *
-       * Positions are unique: adding a note at an occupied string/fret pair
-       * updates that position rather than appending another SVG note. When
-       * `notes` is omitted, all notes across the configured fretboard are added.
-       */
-      addNotes(notes2) {
-        this.assertActive();
-        if (notes2) notes2.forEach(noteIndex);
-        for (let string_idx = 0; string_idx < this.instrument.tuning.length; string_idx++) {
-          const root_idx = noteIndex(this.instrument.tuning[string_idx]);
-          for (let fret_idx = 0; fret_idx <= this.instrument.fret_count; fret_idx++) {
-            const note22 = noteAtPosition(root_idx, fret_idx, notes2);
-            if (note22 === null) continue;
-            this.drawNoteAtPosition(note22, string_idx, fret_idx);
-          }
+    });
+    instrument.fret_markers.forEach((fret, index) => {
+      if (!Number.isInteger(fret) || fret < 1) {
+        throw new RangeError(`Invalid instrument: fret_markers[${index}] must be a positive integer.`);
+      }
+    });
+  }
+  var ukulele = {
+    tuning: ["A4", "E4", "C4", "G4"],
+    string_gauges: [0.024, 0.031, 0.037, 0.026],
+    fret_count: 12,
+    fret_markers: [5, 7, 10, 12, 15, 17, 19]
+  };
+  var STRING_SPACING = 0.65;
+  function fretboardAspectRatio(instrument) {
+    return (instrument.fret_count + 1) / (STRING_SPACING * (instrument.tuning.length + 0.5));
+  }
+  function asSelection(element) {
+    return select(element);
+  }
+  function drawCircle(parent, cx, cy, radius, fill = "#cccccc", stroke, stroke_width, title) {
+    const circle = parent.append("svg:circle").attr("cx", cx).attr("cy", cy).attr("r", radius).style("fill", fill);
+    if (stroke) circle.style("stroke", stroke);
+    if (typeof stroke_width === "number") circle.style("stroke-width", stroke_width);
+    if (title) circle.append("svg:title").text(title);
+    return circle;
+  }
+  var Fretboard = class {
+    /**
+     * @param instrument - validated tuning and fretboard geometry
+     * @param selector - CSS selector for the container element
+     * @param width - optional fixed width; when omitted, the board responds to container resizing
+     */
+    constructor(instrument, selector2, width) {
+      this.dim = {
+        fret_distance: 0,
+        string_distance: 0,
+        note_radius: 0,
+        fret_marker_radius: 0
+      };
+      this.noteGroups = /* @__PURE__ */ new Map();
+      this.destroyed = false;
+      validateInstrument(instrument);
+      this.instrument = {
+        tuning: [...instrument.tuning],
+        string_gauges: [...instrument.string_gauges],
+        fret_count: instrument.fret_count,
+        fret_markers: [...instrument.fret_markers]
+      };
+      const container = select(selector2);
+      if (container.empty()) {
+        throw Error(`Element not found: ${selector2}`);
+      }
+      const node = container.node();
+      if (!node) {
+        throw Error(`Element not found: ${selector2}`);
+      }
+      this.container = node;
+      this.render(width);
+    }
+    svgWidth(width) {
+      if (width === void 0) return "100%";
+      if (!Number.isFinite(width) || width < 0) {
+        throw new RangeError("Fretboard width must be a finite, non-negative number.");
+      }
+      return width;
+    }
+    render(requestedWidth) {
+      const svgWidth = this.svgWidth(requestedWidth);
+      const fret_distance = 100;
+      const width = fret_distance * (this.instrument.fret_count + 1);
+      const string_distance = fret_distance * STRING_SPACING;
+      const margin_horizontal = fret_distance * 0.8;
+      const margin_vertical = string_distance * 0.5;
+      const height = width / fretboardAspectRatio(this.instrument);
+      this.svg = asSelection(this.container).append("svg").attr("class", "fretboard").style("display", "block").attr("width", svgWidth).attr("viewBox", `0 0 ${width} ${height}`);
+      this.dim = {
+        fret_distance,
+        string_distance,
+        note_radius: fret_distance * 0.23,
+        fret_marker_radius: fret_distance * 0.069
+      };
+      const transform = `translate(${margin_horizontal}, ${margin_vertical})`;
+      this.groups = {
+        frets: this.svg.append("g").attr("class", "frets").attr("transform", transform),
+        fret_markers: this.svg.append("g").attr("class", "fret_markers").attr("transform", transform),
+        strings: this.svg.append("g").attr("class", "strings").attr("transform", transform),
+        notes: this.svg.append("g").attr("class", "notes").attr("transform", transform)
+      };
+      this.drawFrets();
+      this.drawFretMarkers(height - margin_vertical);
+      this.drawStrings(width - margin_horizontal * 1.2);
+    }
+    assertActive() {
+      if (this.destroyed) {
+        throw new Error("This fretboard has been destroyed and can no longer be used.");
+      }
+    }
+    drawFrets() {
+      const height = this.dim.string_distance * (this.instrument.tuning.length - 1);
+      const width = this.dim.fret_distance * 0.06;
+      const padding = height * 0.03;
+      const y1 = -padding / 2;
+      const y2 = height + padding;
+      for (let i = 0; i <= this.instrument.fret_count; i++) {
+        const offset = i * this.dim.fret_distance;
+        let stroke_width = width;
+        if (i === 0) stroke_width *= 1.5;
+        this.groups.frets.append("svg:line").attr("x1", offset).attr("y1", y1).attr("x2", offset).attr("y2", y2).style("stroke", "#222222").style("stroke-width", stroke_width).append("svg:title").text(i);
+      }
+    }
+    drawFretMarkers(pos_bottom) {
+      const cy = pos_bottom - this.dim.fret_marker_radius * 3;
+      for (const fret of this.instrument.fret_markers) {
+        if (fret > this.instrument.fret_count) continue;
+        let cx = fret * this.dim.fret_distance - this.dim.fret_distance / 2;
+        if (fret % 12 === 0) {
+          const offset = this.dim.fret_marker_radius * 1.3;
+          drawCircle(this.groups.fret_markers, cx + offset, cy, this.dim.fret_marker_radius);
+          cx -= offset;
+        }
+        drawCircle(this.groups.fret_markers, cx, cy, this.dim.fret_marker_radius);
+      }
+    }
+    drawStrings(width) {
+      const padding = this.dim.fret_distance * 0.01;
+      const x1 = -padding / 2;
+      const x2 = width + padding;
+      for (let i = 0; i < this.instrument.tuning.length; i++) {
+        const offset = i * this.dim.string_distance;
+        this.groups.strings.append("svg:line").attr("x1", x1).attr("y1", offset).attr("x2", x2).attr("y2", offset).style("stroke", "#444444").style("stroke-width", this.instrument.string_gauges[i] * this.dim.string_distance).append("svg:title").text(this.instrument.tuning[i]);
+      }
+    }
+    positionKey(string_idx, fret_idx) {
+      return `${string_idx}:${fret_idx}`;
+    }
+    assertPosition(string_idx, fret_idx) {
+      if (!Number.isInteger(string_idx) || string_idx < 0 || string_idx >= this.instrument.tuning.length) {
+        throw new RangeError(`String index must be an integer between 0 and ${this.instrument.tuning.length - 1}.`);
+      }
+      if (!Number.isInteger(fret_idx) || fret_idx < 0 || fret_idx > this.instrument.fret_count) {
+        throw new RangeError(`Fret index must be an integer between 0 and ${this.instrument.fret_count}.`);
+      }
+    }
+    renderNoteAtPosition(note22, string_idx, fret_idx) {
+      const key = this.positionKey(string_idx, fret_idx);
+      this.noteGroups.get(key)?.remove();
+      const cy = string_idx * this.dim.string_distance;
+      const label = noteLabel(note22);
+      const font_size = this.dim.note_radius * Math.min(1.05, 2.4 / label.length);
+      const cx = fret_idx * this.dim.fret_distance - this.dim.fret_distance * 0.5;
+      const openMidi = midi2(this.instrument.tuning[string_idx]);
+      if (openMidi === null || !Number.isInteger(openMidi)) {
+        throw new Error(`Cannot calculate MIDI value for tuning note: ${this.instrument.tuning[string_idx]}`);
+      }
+      const midi_value = openMidi + fret_idx;
+      if (midi_value < 0 || midi_value > 127) {
+        throw new RangeError(`MIDI value ${midi_value} is outside the supported range 0\u2013127.`);
+      }
+      const group = this.groups.notes.append("g").attr("class", "note").attr("data-string", string_idx).attr("data-fret", fret_idx).attr("role", "button").attr("tabindex", 0).attr(
+        "aria-label",
+        `${label}, string ${string_idx + 1}, ${fret_idx === 0 ? "open string" : `fret ${fret_idx}`}`
+      );
+      drawCircle(
+        group,
+        cx,
+        cy,
+        this.dim.note_radius,
+        r(get2(note22).pc),
+        "#999999",
+        this.dim.note_radius * 0.1,
+        note22
+      );
+      group.append("svg:text").attr("x", cx).attr("y", cy).attr("dy", "0.38em").attr("fill", "#000000").style("text-anchor", "middle").style("font-size", `${font_size}px`).style("font-family", "Roboto,Ubuntu,Helvetica,Arial,sans-serif").text(label);
+      const emit = (target) => {
+        if (!(target instanceof Element)) return;
+        target.dispatchEvent(new CustomEvent("traste:note", {
+          detail: { note: note22, midi: midi_value, string: string_idx, fret: fret_idx },
+          bubbles: true
+        }));
+      };
+      group.on("click", (event) => emit(event.target));
+      group.on("keydown", (event) => {
+        const keyboardEvent = event;
+        if (keyboardEvent.key !== "Enter" && keyboardEvent.key !== " ") return;
+        keyboardEvent.preventDefault();
+        emit(event.currentTarget);
+      });
+      this.noteGroups.set(key, group);
+    }
+    /**
+     * Draw a note at a physical fretboard position.
+     *
+     * If that string/fret position already contains a note, it is updated in
+     * place. The same pitch at another position remains a separate note.
+     */
+    drawNoteAtPosition(note22, string_idx, fret_idx) {
+      this.assertActive();
+      this.assertPosition(string_idx, fret_idx);
+      noteIndex(note22);
+      this.renderNoteAtPosition(note22, string_idx, fret_idx);
+    }
+    /**
+     * Add matching notes to the current display without clearing existing notes.
+     *
+     * Positions are unique: adding a note at an occupied string/fret pair
+     * updates that position rather than appending another SVG note. When
+     * `notes` is omitted, all notes across the configured fretboard are added.
+     */
+    addNotes(notes) {
+      this.assertActive();
+      if (notes) notes.forEach(noteIndex);
+      for (let string_idx = 0; string_idx < this.instrument.tuning.length; string_idx++) {
+        const root_idx = noteIndex(this.instrument.tuning[string_idx]);
+        for (let fret_idx = 0; fret_idx <= this.instrument.fret_count; fret_idx++) {
+          const note22 = noteAtPosition(root_idx, fret_idx, notes);
+          if (note22 === null) continue;
+          this.drawNoteAtPosition(note22, string_idx, fret_idx);
         }
       }
-      /**
-       * Replace the displayed note set. Calling this method repeatedly does not
-       * accumulate duplicate SVG elements. Use `addNotes()` for additive drawing.
-       * If no note list is supplied, every note position is displayed.
-       */
-      drawNotes(notes2) {
-        this.assertActive();
-        if (notes2) notes2.forEach(noteIndex);
-        this.clearNotes();
-        this.addNotes(notes2);
-      }
-      /** Remove all drawn notes from the fretboard. */
-      clearNotes() {
-        this.assertActive();
-        this.groups.notes.selectAll("*").remove();
-        this.noteGroups.clear();
-        this.notesByPosition.clear();
-      }
-      /**
-       * Recalculate and redraw the board while preserving displayed notes.
-       *
-       * When a width is supplied, automatic container observation is disabled
-       * until `resize()` is called again without a width. Without an argument,
-       * the current container width is measured and automatic observation resumes.
-       */
-      resize(width) {
-        if (typeof width !== "undefined") {
-          this.stopObservingContainer();
-          this.render(width);
-          return;
-        }
-        this.render();
-        this.observeContainer();
-      }
-      /** Disconnect automatic resizing and remove this instance's SVG. */
-      destroy() {
-        if (this.destroyed) return;
-        this.stopObservingContainer();
-        this.svg?.remove();
-        this.svg = void 0;
-        this.noteGroups.clear();
-        this.notesByPosition.clear();
-        this.destroyed = true;
-      }
-    };
-    return __toCommonJS(index_exports);
-  })();
+    }
+    /**
+     * Replace the displayed note set. Calling this method repeatedly does not
+     * accumulate duplicate SVG elements. Use `addNotes()` for additive drawing.
+     * If no note list is supplied, every note position is displayed.
+     */
+    drawNotes(notes) {
+      this.assertActive();
+      if (notes) notes.forEach(noteIndex);
+      this.clearNotes();
+      this.addNotes(notes);
+    }
+    /** Remove all drawn notes from the fretboard. */
+    clearNotes() {
+      this.assertActive();
+      this.groups.notes.selectAll("*").remove();
+      this.noteGroups.clear();
+    }
+    /** Set a fixed pixel width, or omit it to fill the container again. */
+    resize(width) {
+      this.assertActive();
+      this.svg?.attr("width", this.svgWidth(width));
+    }
+    /** Remove this instance's SVG. */
+    destroy() {
+      if (this.destroyed) return;
+      this.svg?.remove();
+      this.svg = void 0;
+      this.noteGroups.clear();
+      this.destroyed = true;
+    }
+  };
 
   // src/tool/ear-training.js
   var fret_limit = 3;
   var note_sequence = [];
   var synth = new Synth().toDestination();
-  var fretboard = new (void 0)(void 0);
+  var fretboard = new Fretboard(ukulele);
   fretboard.draw("#fretboard");
   document.getElementById("play")?.addEventListener("click", async () => {
     fretboard.g.notes.selectAll("*").remove();
@@ -20990,18 +19426,18 @@
   });
   document.getElementById("solution")?.addEventListener("click", async () => {
     await play();
-    for (const note2 of note_sequence) {
-      fretboard.drawNoteAtPosition(note2.letter, note2.string_idx, note2.fret_idx);
+    for (const note3 of note_sequence) {
+      fretboard.drawNoteAtPosition(note3.letter, note3.string_idx, note3.fret_idx);
     }
     note_sequence = [];
   });
   function getSequence() {
-    return (void 0).tuning.map((root, string_idx) => {
+    return ukulele.tuning.map((root2, string_idx) => {
       const fret_idx = randomInt(fret_limit);
-      const note2 = dist_exports.fromMidi(dist_exports.get(root).midi + fret_idx);
+      const note3 = dist_exports.fromMidi(dist_exports.get(root2).midi + fret_idx);
       return {
-        note: note2,
-        letter: dist_exports.get(note2).letter,
+        note: note3,
+        letter: dist_exports.get(note3).letter,
         string_idx,
         fret_idx
       };
